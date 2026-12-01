@@ -16,6 +16,7 @@ enum Role {
     ADMIN // criador do grupo (owner: pode adicionar e remover membros)
     MEMBER // membro do grupo
     INVITED // convidado para o grupo
+    USER // usuário sem grupo familiar
 }
 
 enum TransactionType {
@@ -42,7 +43,7 @@ model User { // membro do grupo familiar
     password     String
     name         String        @db.VarChar(255)
     active       Boolean       @default(true)
-    role         Role          @default(MEMBER)
+    role         Role          @default(USER)
     familyId     Int?
     family       Family?       @relation(fields: [familyId], references: [id])
     transactions Transaction[]
