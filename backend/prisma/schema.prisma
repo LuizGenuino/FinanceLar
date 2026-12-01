@@ -1,81 +1,82 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+    provider = "postgresql"
 }
 
 model Family {
-  id            Int            @id @default(autoincrement())
-  name          String         @db.VarChar(255)
-  active        Boolean        @default(true)
-  inviteCode    String         @unique
-  budgets       Budget[]
-  transactions  Transaction[]
-  users         User[]
-  fixedExpenses fixedExpense[]
-  fixedIncomes  fixedIncome[]
+    id            Int            @id @default(autoincrement())
+    name          String         @db.VarChar(255)
+    active        Boolean        @default(true)
+    inviteCode    String         @unique
+    budgets       Budget[]
+    transactions  Transaction[]
+    users         User[]
+    fixedExpenses fixedExpense[]
+    fixedIncomes  fixedIncome[]
 }
 
 model User {
-  id           Int           @id @default(autoincrement())
-  email        String        @unique
-  password     String
-  name         String        @db.VarChar(255)
-  active       Boolean       @default(true)
-  role         Role          @default(USER)
-  familyId     Int?
-  transactions Transaction[]
-  family       Family?       @relation(fields: [familyId], references: [id])
+    id           Int           @id @default(autoincrement())
+    email        String        @unique
+    password     String
+    name         String        @db.VarChar(255)
+    active       Boolean       @default(true)
+    role         Role          @default(USER)
+    familyId     Int?
+    transactions Transaction[]
+    family       Family?       @relation(fields: [familyId], references: [id])
 }
 
 model Budget {
-  id            Int    @id @default(autoincrement())
-  monthlyIncome Float
-  variableLimit Float
-  fixedLimit    Float
-  familyId      Int
-  family        Family @relation(fields: [familyId], references: [id])
+    id            Int    @id @default(autoincrement())
+    monthlyIncome Float
+    variableLimit Float
+    fixedLimit    Float
+    familyId      Int
+    family        Family @relation(fields: [familyId], references: [id])
 }
 
 model fixedExpense {
-  id          Int    @id @default(autoincrement())
-  description String @db.VarChar(255)
-  amount      Float
-  familyId    Int
-  family      Family @relation(fields: [familyId], references: [id])
+    id          Int    @id @default(autoincrement())
+    description String @db.VarChar(255)
+    amount      Float
+    familyId    Int
+    family      Family @relation(fields: [familyId], references: [id])
 }
 
 model fixedIncome {
-  id          Int    @id @default(autoincrement())
-  description String @db.VarChar(255)
-  amount      Float
-  familyId    Int
-  family      Family @relation(fields: [familyId], references: [id])
+    id          Int    @id @default(autoincrement())
+    description String @db.VarChar(255)
+    amount      Float
+    familyId    Int
+    family      Family @relation(fields: [familyId], references: [id])
 }
 
 model Transaction {
-  id          Int             @id @default(autoincrement())
-  description String          @db.VarChar(255)
-  amount      Float
-  type        TransactionType
-  date        DateTime
-  userId      Int
-  familyId    Int
-  family      Family          @relation(fields: [familyId], references: [id])
-  user        User            @relation(fields: [userId], references: [id])
+    id          Int             @id @default(autoincrement())
+    description String          @db.VarChar(255)
+    amount      Float
+    type        TransactionType
+    date        DateTime
+    userId      Int
+    familyId    Int
+    family      Family          @relation(fields: [familyId], references: [id])
+    user        User            @relation(fields: [userId], references: [id])
 }
 
 enum Role {
-  ADMIN
-  MEMBER
-  INVITED
-  USER
+    SUDO
+    ADMIN
+    MEMBER
+    INVITED
+    USER
 }
 
 enum TransactionType {
-  INCOME
-  EXPENSE
+    INCOME
+    EXPENSE
 }
