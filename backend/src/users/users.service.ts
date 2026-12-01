@@ -1,44 +1,76 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import * as bcrypt from 'bcrypt';
+import { Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class UsersService {
 
-    constructor(private readonly prismaService: PrismaService) {}
+    constructor(private readonly prismaService: PrismaService) { }
 
-  create(createUserDto: CreateUserDto) {
-    return this.prismaService.user.create({
-      data: {
-        email: createUserDto.email,
-        password: bcrypt.hashSync(createUserDto.password, 10),
-        name: createUserDto.name
-      },
-    });
-  }
+    async create(createUserDto: CreateUserDto) {
+        try {
+            return await this.prismaService.user.create({
+                data: {
+                    email: createUserDto.email,
+                    password: bcrypt.hashSync(createUserDto.password, 10),
+                    name: createUserDto.name
+                },
+                omit: {
+                    password: true,
+                },
+            });
 
-  findAll() {
-    return this.prismaService.user.findMany();
-  }
+        } catch (error: any) {
+            if (
+                error instanceof Prisma.PrismaClientKnownRequestError &&
+                error.code === 'P2002'
+            ) {
+                throw new ConflictException('Email already exists');
+            }
 
-  findOne(id: number) {
-    return this.prismaService.user.findUnique({
-      where: { id },
-    });
-  }
+            throw error;
+        }
+    }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return this.prismaService.user.update({
-      where: { id },
-      data: updateUserDto,
-    });
-  }
+    findAll() {
+        return this.prismaService.user.findMany({
+            omit: {
+                password: true,
+            },
+        });
+    }
 
-  remove(id: number) {
-    return this.prismaService.user.delete({
-      where: { id },
-    });
-  }
+    async findOne(id: number) {
+
+        const user = await this.prismaService.user.findUnique({
+            where: { id },
+            omit: {
+                password: true,
+            },
+        });
+
+        if (!user) {
+            throw new NotFoundException(`User with ID ${id} not found`);
+        }
+
+        return user;
+    }
+
+    async update(id: number, updateUserDto: UpdateUserDto) {
+        await this.findOne(id); // Check if user exists, will throw NotFoundException if not
+        return this.prismaService.user.update({
+            where: { id },
+            data: updateUserDto,
+        });
+    }
+
+    async remove(id: number) {
+        await this.findOne(id); // Check if user exists, will throw NotFoundException if not
+        return this.prismaService.user.delete({
+            where: { id },
+        });
+    }
 }
