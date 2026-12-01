@@ -3,7 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import * as bcrypt from 'bcrypt';
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 
 
@@ -245,7 +245,7 @@ describe('UsersService', () => {
         };
 
         vi.spyOn(service, 'findOne').mockResolvedValue(expectedUser as any);
-        
+
         prisma.user.delete.mockResolvedValue(expectedUser);
 
         const result = await service.remove(1);
