@@ -29,7 +29,7 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: financelar_test
         ports:
-          - 5433:5432
+          - 5432:5432
         options: >-
           --health-cmd "pg_isready -U postgres -d financelar_test"
           --health-interval 5s
@@ -37,7 +37,10 @@ jobs:
           --health-retries 10
 
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5433/financelar_test?schema=public
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/financelar_test?schema=public
+
+    env-test:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/financelar_test?schema=public
 
     steps:
       - name: Checkout repository

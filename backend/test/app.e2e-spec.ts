@@ -17,7 +17,6 @@ function assertTestDatabase() {
     const url = new URL(databaseUrl);
 
     const isTestDatabase =
-        url.port === '5433' &&
         url.pathname === '/financelar_test';
 
     if (!isTestDatabase) {
