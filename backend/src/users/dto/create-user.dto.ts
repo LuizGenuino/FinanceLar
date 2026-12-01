@@ -1,5 +1,4 @@
-import { Role } from "../../generated/prisma/browser.js"
-import { IsBoolean, IsEmail, IsNotEmpty, IsNumber, IsString, Matches, Max, MaxLength, Min } from "class-validator"
+import { IsEmail, IsNotEmpty, IsString,  MaxLength } from "class-validator"
 
 export class CreateUserDto {
     @IsNotEmpty()
