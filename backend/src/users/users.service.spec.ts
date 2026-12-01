@@ -3,7 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import * as bcrypt from 'bcrypt';
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 
 
@@ -48,7 +48,7 @@ describe('UsersService', () => {
         vi.clearAllMocks();
     });
 
-    it('should return users', async () => {
+    it('It must create and return the user without the password.', async () => {
 
         const dto = {
             email: "teste@example.com",
@@ -56,13 +56,11 @@ describe('UsersService', () => {
             name: "John Teste"
         }
 
-        const hashedPassword = 'hashed_password';
-
         const expectedUser = {
             id: 1,
-            ...dto,
+            name: "John Teste",
+            email: "teste@example.com",
             active: true,
-            password: hashedPassword,
             role: "USER",
             familyId: null,
             createdAt: new Date(),
@@ -81,6 +79,10 @@ describe('UsersService', () => {
                 ...dto,
                 password: expect.any(String),
             },
+            omit: {
+                password: true,
+            }
+
         });
 
         const prismaCallArg = prisma.user.create.mock.calls[0][0];
@@ -171,6 +173,9 @@ describe('UsersService', () => {
             where: {
                 id: 1,
             },
+            omit: {
+                password: true,
+            },
         });
     });
 
@@ -184,6 +189,9 @@ describe('UsersService', () => {
         expect(prisma.user.findUnique).toHaveBeenCalledWith({
             where: {
                 id: 0,
+            },
+            omit: {
+                password: true,
             },
         });
     });

@@ -18,6 +18,9 @@ export class UsersService {
                     password: bcrypt.hashSync(createUserDto.password, 10),
                     name: createUserDto.name
                 },
+                omit: {
+                    password: true,
+                },
             });
 
         } catch (error: any) {
@@ -33,13 +36,20 @@ export class UsersService {
     }
 
     findAll() {
-        return this.prismaService.user.findMany();
+        return this.prismaService.user.findMany({
+            omit: {
+                password: true,
+            },
+        });
     }
 
     async findOne(id: number) {
 
         const user = await this.prismaService.user.findUnique({
             where: { id },
+            omit: {
+                password: true,
+            },
         });
 
         if (!user) {
