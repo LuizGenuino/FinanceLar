@@ -94,13 +94,14 @@ export class UsersService {
         }
 
         await this.findOne(id); // Check if user exists, will throw NotFoundException if not
+
         return this.prismaService.user.update({
             where: {
                 id,
                 AND: [accessibleBy(ability, 'update').ofType('User')]
             },
             data: updateUserDto,
-             omit: {
+            omit: {
                 password: true,
             },
         });
@@ -114,6 +115,7 @@ export class UsersService {
         }
 
         await this.findOne(id); // Check if user exists, will throw NotFoundException if not
+
         return this.prismaService.user.delete({
             where: {
                 id,

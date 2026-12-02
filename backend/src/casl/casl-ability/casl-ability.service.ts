@@ -31,10 +31,7 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
         can('manage', 'all');
     },
     ADMIN: (user, { can, cannot }) => {
-        can('manage', 'User', { id: user.id })
-        can('read', 'User', { familyId: user.familyId })
-        can('update', 'User', { familyId: user.familyId })
-        cannot('create', 'User')
+        cannot('manage', 'User')
 
         can('manage', 'Family', { id: user.familyId })
 
@@ -47,9 +44,7 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
         can('manage', 'fixedIncome', { familyId: user.familyId })
     },
     MEMBER: (user, { can, cannot }) => {
-        can('manage', 'User', { id: user.id })
-        can('read', 'User', { familyId: user.familyId })
-        cannot('create', 'User')
+        cannot('manage', 'User')
 
         can('read', 'Family', { id: user.familyId })
 
@@ -62,13 +57,11 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
         can('manage', 'fixedIncome', { familyId: user.familyId, createdBy: user.id })
     },
     INVITED: (user, { can, cannot }) => {
-        can('manage', 'User', { id: user.id })
-        cannot('create', 'User')
+        cannot('manage', 'User')
 
     },
     USER: (user, { can, cannot }) => {
-        can('manage', 'User', { id: user.id })
-        cannot('create', 'User')
+        cannot('manage', 'User')
 
     }
 };

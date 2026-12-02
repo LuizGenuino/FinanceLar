@@ -12,7 +12,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvb
 
 ###
 GET http://localhost:3000/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MTgwNzcxLCJleHAiOjE3OTYxODc5NzF9.oRru8skwwKAXZF7n-6mO1r2fRq2DXF3xz8om1aRn-FM
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MjQzMzM1LCJleHAiOjE3OTYyNTA1MzV9.Qeii97ywSMlaupO6ny3oVPjMXdDXd2hboQnOoU2WSVM
 
 ###
 GET http://localhost:3000/users/9
