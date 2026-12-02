@@ -30,10 +30,11 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
     SUDO: (user, { can }) => {
         can('manage', 'all');
     },
-    ADMIN: (user, { can }) => {
+    ADMIN: (user, { can, cannot }) => {
         can('manage', 'User', { id: user.id })
         can('read', 'User', { familyId: user.familyId })
         can('update', 'User', { familyId: user.familyId })
+        cannot('create', 'User')
 
         can('manage', 'Family', { id: user.familyId })
 
@@ -45,9 +46,10 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
 
         can('manage', 'fixedIncome', { familyId: user.familyId })
     },
-    MEMBER: (user, { can }) => {
+    MEMBER: (user, { can, cannot }) => {
         can('manage', 'User', { id: user.id })
         can('read', 'User', { familyId: user.familyId })
+        cannot('create', 'User')
 
         can('read', 'Family', { id: user.familyId })
 
@@ -59,11 +61,15 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
 
         can('manage', 'fixedIncome', { familyId: user.familyId, createdBy: user.id })
     },
-    INVITED: (user, { can }) => {
+    INVITED: (user, { can, cannot }) => {
         can('manage', 'User', { id: user.id })
+        cannot('create', 'User')
+
     },
-    USER: (user, { can }) => {
+    USER: (user, { can, cannot }) => {
         can('manage', 'User', { id: user.id })
+        cannot('create', 'User')
+
     }
 };
 
