@@ -12,7 +12,7 @@ model Family {
     name          String         @db.VarChar(255)
     active        Boolean        @default(true)
     inviteCode    String         @unique
-    budgets       Budget[]
+    budget        Budget?
     transactions  Transaction[]
     users         User[]
     fixedExpenses fixedExpense[]
@@ -20,15 +20,17 @@ model Family {
 }
 
 model User {
-    id           Int           @id @default(autoincrement())
-    email        String        @unique
-    password     String
-    name         String        @db.VarChar(255)
-    active       Boolean       @default(true)
-    role         Role          @default(USER)
-    familyId     Int?
-    transactions Transaction[]
-    family       Family?       @relation(fields: [familyId], references: [id])
+    id            Int            @id @default(autoincrement())
+    email         String         @unique
+    password      String
+    name          String         @db.VarChar(255)
+    active        Boolean        @default(true)
+    role          Role           @default(USER)
+    familyId      Int?
+    transactions  Transaction[]
+    family        Family?        @relation(fields: [familyId], references: [id])
+    fixedExpenses fixedExpense[]
+    fixedIncomes  fixedIncome[]
 }
 
 model Budget {
@@ -36,7 +38,7 @@ model Budget {
     monthlyIncome Float
     variableLimit Float
     fixedLimit    Float
-    familyId      Int
+    familyId      Int    @unique
     family        Family @relation(fields: [familyId], references: [id])
 }
 
@@ -46,6 +48,8 @@ model fixedExpense {
     amount      Float
     familyId    Int
     family      Family @relation(fields: [familyId], references: [id])
+    createdBy   Int
+    user        User   @relation(fields: [createdBy], references: [id])
 }
 
 model fixedIncome {
@@ -54,6 +58,8 @@ model fixedIncome {
     amount      Float
     familyId    Int
     family      Family @relation(fields: [familyId], references: [id])
+    createdBy   Int
+    user        User   @relation(fields: [createdBy], references: [id])
 }
 
 model Transaction {
