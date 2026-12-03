@@ -377,11 +377,12 @@ describe('UsersService', () => {
 
             const result = await service.remove(1);
 
-            expect(result).toEqual(expectedUser);
+            expect(result).toBe(undefined);
             expect(mockAbility.can).toHaveBeenCalledWith('delete', 'User');
             expect(accessibleBy).toHaveBeenCalledWith(mockAbility, 'delete');
             expect(mockOfType).toHaveBeenCalledWith('User');
 
+            
             expect(prisma.user.findUnique).toHaveBeenCalledWith({
                 where: {
                     id: 1,

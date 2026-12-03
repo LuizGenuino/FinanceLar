@@ -30,6 +30,7 @@ const prismaMock = {
     user: {
         findUnique: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn(),
     },
     $transaction: vi.fn(),
 }
@@ -319,6 +320,7 @@ describe('FamilyService', () => {
                 ...mockFamily,
                 ...updateFamilyDto,
             }
+            prismaMock.family.findUnique.mockResolvedValue(mockFamily)
 
             prismaMock.family.update.mockResolvedValue(updatedFamily)
 
@@ -345,14 +347,41 @@ describe('FamilyService', () => {
     // --------------------------------------------------
 
     describe('remove', () => {
-        it('should delete a family', async () => {
-            prismaMock.family.delete.mockResolvedValue(mockFamily)
+        it('should unlink users and delete a family', async () => {
+            prismaMock.family.findUnique.mockResolvedValue(mockFamily)
+            prismaMock.$transaction.mockImplementation(async (callback) => {
+                return callback(prismaMock)
+            })
 
             const result = await service.remove(10)
 
-            expect(result).toEqual(mockFamily)
+            expect(result).toBeUndefined()
+            expect(prismaMock.$transaction).toHaveBeenCalledTimes(1)
+            expect(prismaMock.user.updateMany).toHaveBeenCalledWith({
+                where: {
+                    familyId: 10,
+                },
+                data: {
+                    role: 'USER',
+                    familyId: null,
+                },
+            })
+            expect(prismaMock.family.delete).toHaveBeenCalledWith({
+                where: {
+                    id: 10,
+                    AND: [expect.any(Object)],
+                },
+            })
+        })
 
-            expect(prismaMock.family.delete).toHaveBeenCalled()
+        it('should throw ForbiddenException when user cannot delete families', async () => {
+            abilityServiceMock.ability = createAbility(false)
+
+            await expect(service.remove(10)).rejects.toThrow(ForbiddenException)
+
+            expect(prismaMock.$transaction).not.toHaveBeenCalled()
+            expect(prismaMock.user.updateMany).not.toHaveBeenCalled()
+            expect(prismaMock.family.delete).not.toHaveBeenCalled()
         })
 
         it('should throw ForbiddenException when user cannot delete families', async () => {
