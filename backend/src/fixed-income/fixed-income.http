@@ -4,7 +4,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email": "user2@example.com",
+    "email": "user1@example.com",
     "password": "password123"
 }
 
@@ -12,24 +12,25 @@ Content-Type: application/json
 @jwt = {{jwt_login.response.body.access_token}}
 
 ###
-POST http://localhost:3000/fixed-expense
+POST http://localhost:3000/fixed-income
 Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
-    "description": "Aluguel",
+    "description": "Salario",
     "amount": 1000.00
 }
 
 
 ###
-GET http://localhost:3000/fixed-expense
+GET http://localhost:3000/fixed-income
 Authorization: Bearer {{jwt}}
 ###
-GET http://localhost:3000/fixed-expense/15
+GET http://localhost:3000/fixed-income/1
 Authorization: Bearer {{jwt}}
 ###
-PATCH  http://localhost:3000/fixed-expense/2
+
+PATCH  http://localhost:3000/fixed-income/1
 Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
@@ -39,5 +40,5 @@ Content-Type: application/json
 
 
 ###
-DELETE   http://localhost:3000/fixed-expense/1
+DELETE   http://localhost:3000/fixed-income/3
 Authorization: Bearer {{jwt}}
