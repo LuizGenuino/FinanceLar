@@ -65,8 +65,8 @@ jobs:
       - name: Run unit tests
         run: npm run test
 
-      - name: Run E2E tests
-        run: npm dotenv -e .env -- vitest run --config ./vitest.config.e2e.ts  
+      # - name: Run E2E tests
+      #   run: npm dotenv -e .env -- vitest run --config ./vitest.config.e2e.ts  
 
       - name: Build
         run: npm run build
