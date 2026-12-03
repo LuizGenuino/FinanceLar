@@ -1,8 +1,10 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { FixedIncomeService } from './fixed-income.service.js';
 import { CreateFixedIncomeDto } from './dto/create-fixed-income.dto.js';
 import { UpdateFixedIncomeDto } from './dto/update-fixed-income.dto.js';
+import { AuthGuard } from '../auth/auth.guard.js';
 
+@UseGuards(AuthGuard)
 @Controller('fixed-income')
 export class FixedIncomeController {
   constructor(private readonly fixedIncomeService: FixedIncomeService) {}
