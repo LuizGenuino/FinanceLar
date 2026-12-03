@@ -1,0 +1,43 @@
+###
+# @name jwt_login
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "user2@example.com",
+    "password": "password123"
+}
+
+###
+@jwt = {{jwt_login.response.body.access_token}}
+
+###
+POST http://localhost:3000/fixed-expense
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "description": "Aluguel",
+    "amount": 1000.00
+}
+
+
+###
+GET http://localhost:3000/fixed-expense
+Authorization: Bearer {{jwt}}
+###
+GET http://localhost:3000/fixed-expense/15
+Authorization: Bearer {{jwt}}
+###
+PATCH  http://localhost:3000/fixed-expense/2
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "description": "energia"
+}
+
+
+###
+DELETE   http://localhost:3000/fixed-expense/1
+Authorization: Bearer {{jwt}}
