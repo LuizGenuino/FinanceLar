@@ -119,6 +119,19 @@ export class FamilyService {
         return this.prismaService.family.findMany({
             where: {
                 AND: accessibleBy(ability, 'read').ofType('Family')
+            },
+            include: {
+                users: {
+                    omit: {
+                        password: true,
+                        active: false,
+                        email: false
+                    }
+                },
+                budget: true,
+                fixedExpenses: true,
+                fixedIncomes: true,
+                transactions: true,
             }
         })
     }
@@ -136,6 +149,19 @@ export class FamilyService {
             where: {
                 id: id,
                 AND: [accessibleBy(ability, 'read').ofType('Family')]
+            },
+            include: {
+                users: {
+                    omit: {
+                        password: true,
+                        active: false,
+                        email: false
+                    }
+                },
+                budget: true,
+                fixedExpenses: true,
+                fixedIncomes: true,
+                transactions: true,
             }
         })
 

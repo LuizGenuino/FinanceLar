@@ -11,6 +11,7 @@ import { FamilyModule } from './family/family.module.js';
 import { BudgetModule } from './budget/budget.module.js';
 import { FixedExpenseModule } from './fixed-expense/fixed-expense.module.js';
 import { FixedIncomeModule } from './fixed-income/fixed-income.module.js';
+import { TransactionModule } from './transaction/transaction.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -33,6 +34,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BudgetModule,
     FixedExpenseModule,
     FixedIncomeModule,
+    TransactionModule,
   ],
   controllers: [AppController],
   providers: [AppService],
