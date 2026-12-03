@@ -40,5 +40,5 @@ Content-Type: application/json
 
 
 ###
-DELETE   http://localhost:3000/family/6
+DELETE   http://localhost:3000/family/7
 Authorization: Bearer {{jwt}}

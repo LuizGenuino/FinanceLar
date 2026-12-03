@@ -1,0 +1,45 @@
+###
+# @name jwt_login
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "user@example.com",
+    "password": "password123"
+}
+
+###
+@jwt = {{jwt_login.response.body.access_token}}
+
+###
+POST http://localhost:3000/budget
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "monthlyIncome": 1000.00,
+    "variableLimit": 1000.00,
+    "fixedLimit": 1000.00
+}
+
+
+###
+GET http://localhost:3000/budget
+Authorization: Bearer {{jwt}}
+###
+GET http://localhost:3000/budget/1
+Authorization: Bearer {{jwt}}
+###
+PATCH  http://localhost:3000/budget/1
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "name": "Familia Update",
+    "inviteCode": "abc123"
+}
+
+
+###
+DELETE   http://localhost:3000/budget/2
+Authorization: Bearer {{jwt}}

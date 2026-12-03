@@ -11,7 +11,11 @@ export class UsersController {
 
     @Post()
     create(@Body() createUserDto: CreateUserDto) {
-        return this.usersService.create(createUserDto);
+        return this.usersService.create({
+            email: createUserDto.email,
+            name: createUserDto.name,
+            password: createUserDto.password
+        });
     }
 
     @Get()

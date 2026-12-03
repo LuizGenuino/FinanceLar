@@ -157,6 +157,8 @@ export class FamilyService {
             )
         }
 
+        await this.findOne(id)
+
         return this.prismaService.family.update({
             where: {
                 id: id,
@@ -172,6 +174,8 @@ export class FamilyService {
         if (!ability.can('delete', 'Family')) {
             throw new ForbiddenException('Unauthorized')
         }
+
+        await this.findOne(id)
 
         return this.prismaService.$transaction(async (tx) => {
             // Desvincula todos os usuários dessa família

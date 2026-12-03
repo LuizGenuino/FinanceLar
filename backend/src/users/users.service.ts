@@ -93,6 +93,8 @@ export class UsersService {
             throw new ForbiddenException('Anauthorized')
         }
 
+        await this.findOne(id)
+
         return this.prismaService.user.update({
             where: {
                 id,
@@ -111,6 +113,8 @@ export class UsersService {
         if (!ability.can('delete', 'User')) {
             throw new ForbiddenException('Anauthorized')
         }
+
+        await this.findOne(id)
 
         await this.prismaService.user.delete({
             where: {
