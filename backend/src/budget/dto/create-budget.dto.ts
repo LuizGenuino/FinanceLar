@@ -5,11 +5,6 @@ export class CreateBudgetDto {
     @IsNotEmpty()
     @IsNumber({maxDecimalPlaces: 2})
     @Min(0)
-    monthlyIncome: number
-
-    @IsNotEmpty()
-    @IsNumber({maxDecimalPlaces: 2})
-    @Min(0)
     variableLimit: number
 
     @IsNotEmpty()

@@ -55,7 +55,6 @@ describe('BudgetService', () => {
     describe('create', () => {
         const dto = {
             fixedLimit: 1000,
-            monthlyIncome: 5000,
             variableLimit: 1500,
             familyId: 10,
         } as CreateBudgetDto & { familyId: number }
@@ -69,7 +68,6 @@ describe('BudgetService', () => {
             expect(prisma.budget.create).toHaveBeenCalledWith({
                 data: {
                     fixedLimit: dto.fixedLimit,
-                    monthlyIncome: dto.monthlyIncome,
                     variableLimit: dto.variableLimit,
                     familyId: dto.familyId,
                 },

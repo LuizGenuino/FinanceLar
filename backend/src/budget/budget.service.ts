@@ -24,7 +24,6 @@ export class BudgetService {
         return this.prismaService.budget.create({
             data: {
                 fixedLimit: createBudgetDto.fixedLimit,
-                monthlyIncome: createBudgetDto.monthlyIncome,
                 variableLimit: createBudgetDto.variableLimit,
                 familyId: createBudgetDto.familyId
             }

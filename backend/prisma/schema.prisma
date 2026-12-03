@@ -35,7 +35,6 @@ model User {
 
 model Budget {
     id            Int    @id @default(autoincrement())
-    monthlyIncome Float
     variableLimit Float
     fixedLimit    Float
     familyId      Int    @unique

@@ -17,7 +17,6 @@ Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
-    "monthlyIncome": 1000.00,
     "variableLimit": 1000.00,
     "fixedLimit": 1000.00
 }
@@ -35,7 +34,7 @@ Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
-    "monthlyIncome": 2000.00
+    "variableLimit": 2000.00,
 }
 
 
