@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { FindOneParams, UpdateUserDto } from './dto/update-user.dto.js';
@@ -25,6 +25,7 @@ export class UsersController {
     }
 
     @Patch(':id')
+    @HttpCode(200)
     update(@Param() { id }: FindOneParams, @Body() updateUserDto: UpdateUserDto) {
         return this.usersService.update(+id, updateUserDto);
     }

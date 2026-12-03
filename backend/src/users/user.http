@@ -1,18 +1,17 @@
 ###
 POST http://localhost:3000/users
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MTgwNzcxLCJleHAiOjE3OTYxODc5NzF9.oRru8skwwKAXZF7n-6mO1r2fRq2DXF3xz8om1aRn-FM
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE2LCJyb2xlIjoiU1VETyIsImlhdCI6MTc5NjMwNTg1MywiZXhwIjoxNzk2MzEzMDUzfQ.LLLf0lrcOzup4nOMn-N4W6NyErKMQ4nQtBEmMwXXhC0
 
 {
-  "email": "users@example.com",
+  "email": "users2@example.com",
   "password": "password123",
   "name": "John Doe"
 }
 
 ###
 GET http://localhost:3000/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MjQzMzM1LCJleHAiOjE3OTYyNTA1MzV9.Qeii97ywSMlaupO6ny3oVPjMXdDXd2hboQnOoU2WSVM
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE2LCJyb2xlIjoiU1VETyIsImlhdCI6MTc5NjMwNTg1MywiZXhwIjoxNzk2MzEzMDUzfQ.LLLf0lrcOzup4nOMn-N4W6NyErKMQ4nQtBEmMwXXhC0
 
 ###
 GET http://localhost:3000/users/9
@@ -22,11 +21,10 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvb
 ###
 PATCH http://localhost:3000/users/9
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MTgwNzcxLCJleHAiOjE3OTYxODc5NzF9.oRru8skwwKAXZF7n-6mO1r2fRq2DXF3xz8om1aRn-FM
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MzA3MDIyLCJleHAiOjE3OTYzMTQyMjJ9.CrvH3T3-laK52q1Acj2E-qkpGypX5H41_Ha8xcw4blI
 
 {
-  "name": "John Doe Updated"
+  "name": "John"
 }
 
 

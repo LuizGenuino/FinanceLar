@@ -26,7 +26,7 @@ export class AuthGuard implements CanActivate {
         try {
             console.log("a")
             console.log(token)
-            const payload = await this.jwtService.verify<{
+            const payload = await this.jwtService.verifyAsync<{
                 userId: number;
                 role: string;
             }>(token);

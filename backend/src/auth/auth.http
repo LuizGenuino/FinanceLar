@@ -12,7 +12,8 @@ POST http://localhost:3000/auth/signup
 Content-Type: application/json
 
 {
-  "email": "user123@example.com",
+  "email": "usersudo@example.com",
   "password": "password123",
-  "name": "John Doe"
+  "name": "User Sudo",
+  "role": "SUDO"
 }
