@@ -186,12 +186,14 @@ export class FamilyService {
             })
 
             // Exclui a família, respeitando a autorização
-            return tx.family.delete({
+            await tx.family.delete({
                 where: {
                     id,
                     AND: [accessibleBy(ability, 'delete').ofType('Family')],
                 },
             })
+
+            return
         })
     }
 }
