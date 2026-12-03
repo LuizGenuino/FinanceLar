@@ -24,35 +24,28 @@ export class AuthGuard implements CanActivate {
         }
 
         try {
-            console.log("a")
-            console.log(token)
+           
             const payload = await this.jwtService.verifyAsync<{
                 userId: number;
                 role: string;
             }>(token);
 
-            console.log("b")
 
             const user = await this.prismaService.user.findUnique({
                 where: { id: payload.userId },
             });
-            console.log("c")
 
             if (!user) {
                 throw new UnauthorizedException('User not found');
             }
-            console.log("d")
 
             request.user = user;
-            console.log("e")
 
             this.abilityService.createForUser(user)
-            console.log("f")
 
             return true;
 
         } catch (error) {
-            console.log(error)
             throw new UnauthorizedException('Invalid token', { cause: error });
         }
 

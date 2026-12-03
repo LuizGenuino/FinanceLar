@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SignInDto, SignUpDto } from './auth.dto.js';
@@ -17,12 +17,12 @@ export class AuthService {
         });
 
         if (!user) {
-            throw new Error('Invalid credentials');
+            throw new NotFoundException('Invalid credentials');
         }
 
         const isPasswordValid = await brypt.compare(signInDto.password, user.password);
         if (!isPasswordValid) {
-            throw new Error('Invalid credentials');
+            throw new NotFoundException('Invalid credentials');
         }
 
         const accessToken = this.jwtService.sign({ userId: user.id, role: user.role });
@@ -37,14 +37,11 @@ export class AuthService {
             }
         });
 
-        console.log('Existing user:', existingUser);
 
         if (existingUser) {
-            console.log('User already exists');
             throw new ConflictException('User already exists');
         }
 
-        console.log('Creating new user with email:', signUpDto.email);
 
         const hashedPassword = await brypt.hash(signUpDto.password, 10);
 

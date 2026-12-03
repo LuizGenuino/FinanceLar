@@ -109,8 +109,6 @@ export class FamilyService {
     findAll() {
         const ability = this.abilityService.ability
 
-        console.log(ability)
-        console.log(ability.can('read', 'Family'))
 
         if (!ability.can('read', 'Family')) {
             throw new ForbiddenException(
