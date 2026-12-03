@@ -24,7 +24,7 @@ Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MzA3MDIyLCJleHAiOjE3OTYzMTQyMjJ9.CrvH3T3-laK52q1Acj2E-qkpGypX5H41_Ha8xcw4blI
 
 {
-  "name": "John"
+  "role": "SUDO"
 }
 
 

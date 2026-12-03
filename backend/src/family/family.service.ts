@@ -109,6 +109,9 @@ export class FamilyService {
     findAll() {
         const ability = this.abilityService.ability
 
+        console.log(ability)
+        console.log(ability.can('read', 'Family'))
+
         if (!ability.can('read', 'Family')) {
             throw new ForbiddenException(
                 'Anauthorized'
@@ -122,7 +125,7 @@ export class FamilyService {
         })
     }
 
-    findOne(id: number) {
+    async findOne(id: number) {
         const ability = this.abilityService.ability
 
         if (!ability.can('read', 'Family')) {
@@ -131,15 +134,21 @@ export class FamilyService {
             )
         }
 
-        return this.prismaService.family.findUnique({
+        const group = await this.prismaService.family.findUnique({
             where: {
                 id: id,
                 AND: [accessibleBy(ability, 'read').ofType('Family')]
             }
         })
+
+        if (!group) {
+            throw new NotFoundException(`group with ID ${id} not found.`)
+        }
+
+        return group
     }
 
-    update(id: number, updateFamilyDto: UpdateFamilyDto) {
+    async update(id: number, updateFamilyDto: UpdateFamilyDto) {
         const ability = this.abilityService.ability
 
         if (!ability.can('update', 'Family')) {
@@ -157,7 +166,7 @@ export class FamilyService {
         })
     }
 
-    remove(id: number) {
+    async remove(id: number) {
         const ability = this.abilityService.ability
 
         if (!ability.can('delete', 'Family')) {
