@@ -37,7 +37,7 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
 
         can('manage', 'Budget', { familyId: user.familyId })
 
-        can('manage', 'Transaction', { familyId: user.familyId })
+        can('manage', 'Transaction', { familyId: user.familyId, userId: user.id })
 
         can('manage', 'fixedExpense', { familyId: user.familyId })
 
@@ -62,7 +62,7 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
 
 
     },
-    USER: (user, { can, cannot }) => {
+    USER: (user, { can }) => {
         can('manage', 'User', { id: user.id })
         can('create', 'Family')
     }
