@@ -33,7 +33,7 @@ export class FixedExpenseService {
     findAll() {
         const ability = this.abilityService.ability
 
-        if (!ability.can('create', 'fixedExpense')) {
+        if (!ability.can('read', 'fixedExpense')) {
             throw new ForbiddenException(
                 'Anauthorized'
             )
@@ -49,7 +49,7 @@ export class FixedExpenseService {
     async findOne(id: number) {
         const ability = this.abilityService.ability
 
-        if (!ability.can('create', 'fixedExpense')) {
+        if (!ability.can('read', 'fixedExpense')) {
             throw new ForbiddenException(
                 'Anauthorized'
             )
@@ -72,7 +72,7 @@ export class FixedExpenseService {
     async update(id: number, updateFixedExpenseDto: UpdateFixedExpenseDto) {
         const ability = this.abilityService.ability
 
-        if (!ability.can('create', 'fixedExpense')) {
+        if (!ability.can('update', 'fixedExpense')) {
             throw new ForbiddenException(
                 'Anauthorized'
             )
@@ -93,7 +93,7 @@ export class FixedExpenseService {
     async remove(id: number) {
         const ability = this.abilityService.ability
 
-        if (!ability.can('create', 'fixedExpense')) {
+        if (!ability.can('delete', 'fixedExpense')) {
             throw new ForbiddenException(
                 'Anauthorized'
             )
