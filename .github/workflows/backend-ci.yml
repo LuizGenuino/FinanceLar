@@ -39,9 +39,6 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/financelar_test?schema=public
 
-    env-test:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/financelar_test?schema=public
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
