@@ -1,4 +1,5 @@
 ###
+# @name jwt_login
 POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
@@ -8,8 +9,11 @@ Content-Type: application/json
 }
 
 ###
+@jwt = {{jwt_login.response.body.access_token}}
+
+###
 POST http://localhost:3000/family
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NjMxNTk3NSwiZXhwIjoxNzk2MzIzMTc1fQ.m0_7Yp3A6CVC_Y7VoVhE37oU_8SNP05dHSjJ81RnIsc
+Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
@@ -20,14 +24,13 @@ Content-Type: application/json
 
 ###
 GET http://localhost:3000/family
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NjMxNjAxMCwiZXhwIjoxNzk2MzIzMjEwfQ.1WRJAvdggz-GGkJu4D262oRLvQFgtpXb0zX4EyKcNOE
-
+Authorization: Bearer {{jwt}}
 ###
 GET http://localhost:3000/family/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NjMxNTMyOSwiZXhwIjoxNzk2MzIyNTI5fQ.Qh_dprwUTNSSLZlVGfMGiOps2GOyQ9ttDW3AUYfFTHQ
+Authorization: Bearer {{jwt}}
 ###
 PATCH  http://localhost:3000/family/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk2MzA3MDIyLCJleHAiOjE3OTYzMTQyMjJ9.CrvH3T3-laK52q1Acj2E-qkpGypX5H41_Ha8xcw4blI
+Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
@@ -37,5 +40,5 @@ Content-Type: application/json
 
 
 ###
-DELETE   http://localhost:3000/family/4
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjksInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NjMxNDc2NiwiZXhwIjoxNzk2MzIxOTY2fQ.CLuAgQysB34W0i_aWCGOZkxdP_z6xB8ppqrqmBOniNk
+DELETE   http://localhost:3000/family/6
+Authorization: Bearer {{jwt}}

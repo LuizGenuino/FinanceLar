@@ -120,7 +120,7 @@ export class FamilyService {
 
         return this.prismaService.family.findMany({
             where: {
-                AND: [accessibleBy(ability, 'read').ofType('Family')]
+                AND: accessibleBy(ability, 'read').ofType('Family')
             }
         })
     }
@@ -170,17 +170,28 @@ export class FamilyService {
         const ability = this.abilityService.ability
 
         if (!ability.can('delete', 'Family')) {
-            throw new ForbiddenException(
-                'Anauthorized'
-            )
+            throw new ForbiddenException('Unauthorized')
         }
 
-        return this.prismaService.family.delete({
-            where: {
-                id: id,
-                AND: [accessibleBy(ability, 'delete').ofType('Family')]
-            }
-        })
+        return this.prismaService.$transaction(async (tx) => {
+            // Desvincula todos os usuários dessa família
+            await tx.user.updateMany({
+                where: {
+                    familyId: id,
+                },
+                data: {
+                    role: 'USER',
+                    familyId: null,
+                },
+            })
 
+            // Exclui a família, respeitando a autorização
+            return tx.family.delete({
+                where: {
+                    id,
+                    AND: [accessibleBy(ability, 'delete').ofType('Family')],
+                },
+            })
+        })
     }
 }

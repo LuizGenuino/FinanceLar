@@ -58,11 +58,13 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
     },
     INVITED: (user, { can }) => {
         can('manage', 'User', { id: user.id })
-        can('read', 'Family', { id: user.familyId })
+        can('create', 'Family')
+
 
     },
     USER: (user, { can, cannot }) => {
         can('manage', 'User', { id: user.id })
+        can('create', 'Family')
     }
 };
 
