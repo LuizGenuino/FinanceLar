@@ -17,7 +17,7 @@ Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
-    "description": "Aluguel",
+    "description": "Energia Agua",
     "amount": 1000.00
 }
 
