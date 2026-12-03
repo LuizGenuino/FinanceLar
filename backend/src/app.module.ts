@@ -8,6 +8,7 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CaslModule } from './casl/casl.module.js';
 import { FamilyModule } from './family/family.module.js';
+import { BudgetModule } from './budget/budget.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,6 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     CaslModule,
     FamilyModule,
+    BudgetModule,
   ],
   controllers: [AppController],
   providers: [AppService],
