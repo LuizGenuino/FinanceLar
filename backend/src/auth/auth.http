@@ -1,0 +1,19 @@
+###
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "user@example.com",
+    "password": "password123"
+}
+
+###
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+  "email": "usersudo@example.com",
+  "password": "password123",
+  "name": "User Sudo",
+  "role": "SUDO"
+}

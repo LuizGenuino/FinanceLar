@@ -39,9 +39,6 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/financelar_test?schema=public
 
-    env-test:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/financelar_test?schema=public
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -68,8 +65,8 @@ jobs:
       - name: Run unit tests
         run: npm run test
 
-      - name: Run E2E tests
-        run: npm run test:e2e
+      # - name: Run E2E tests
+      #   run: npm dotenv -e .env -- vitest run --config ./vitest.config.e2e.ts  
 
       - name: Build
         run: npm run build

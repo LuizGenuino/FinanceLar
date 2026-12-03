@@ -1,16 +1,26 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import * as bcrypt from 'bcrypt';
 import { Prisma } from '../generated/prisma/client.js';
+import { CaslAbilityService } from '../casl/casl-ability/casl-ability.service.js';
+import { accessibleBy } from '@casl/prisma';
 
 @Injectable()
 export class UsersService {
 
-    constructor(private readonly prismaService: PrismaService) { }
+    constructor(private readonly prismaService: PrismaService,
+        private readonly abilityService: CaslAbilityService
+    ) { }
 
     async create(createUserDto: CreateUserDto) {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('create', 'User')) {
+            throw new ForbiddenException('Anauthorized')
+        }
+
         try {
             return await this.prismaService.user.create({
                 data: {
@@ -28,7 +38,7 @@ export class UsersService {
                 error instanceof Prisma.PrismaClientKnownRequestError &&
                 error.code === 'P2002'
             ) {
-                throw new ConflictException('Email already exists');
+                throw new ConflictException('Email already exists', { cause: error });
             }
 
             throw error;
@@ -36,7 +46,16 @@ export class UsersService {
     }
 
     findAll() {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('read', 'User')) {
+            throw new ForbiddenException('Anauthorized')
+        }
+
         return this.prismaService.user.findMany({
+            where: {
+                AND: [accessibleBy(ability, 'read').ofType('User')]
+            },
             omit: {
                 password: true,
             },
@@ -44,9 +63,17 @@ export class UsersService {
     }
 
     async findOne(id: number) {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('read', 'User')) {
+            throw new ForbiddenException('Anauthorized')
+        }
 
         const user = await this.prismaService.user.findUnique({
-            where: { id },
+            where: {
+                id,
+                AND: [accessibleBy(ability, 'read').ofType('User')]
+            },
             omit: {
                 password: true,
             },
@@ -60,17 +87,40 @@ export class UsersService {
     }
 
     async update(id: number, updateUserDto: UpdateUserDto) {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('update', 'User')) {
+            throw new ForbiddenException('Anauthorized')
+        }
+
         await this.findOne(id); // Check if user exists, will throw NotFoundException if not
+
         return this.prismaService.user.update({
-            where: { id },
+            where: {
+                id,
+                AND: [accessibleBy(ability, 'update').ofType('User')]
+            },
             data: updateUserDto,
+            omit: {
+                password: true,
+            },
         });
     }
 
     async remove(id: number) {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('delete', 'User')) {
+            throw new ForbiddenException('Anauthorized')
+        }
+
         await this.findOne(id); // Check if user exists, will throw NotFoundException if not
+
         return this.prismaService.user.delete({
-            where: { id },
+            where: {
+                id,
+                AND: [accessibleBy(ability, 'delete').ofType('User')]
+            },
         });
     }
 }

@@ -5,6 +5,9 @@ import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { CaslModule } from './casl/casl.module.js';
+import { FamilyModule } from './family/family.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -21,6 +24,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PrismaModule,
     UsersModule,
+    AuthModule,
+    CaslModule,
+    FamilyModule,
   ],
   controllers: [AppController],
   providers: [AppService],
