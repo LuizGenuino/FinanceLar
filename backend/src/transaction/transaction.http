@@ -1,0 +1,45 @@
+###
+# @name jwt_login
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "user1@example.com",
+    "password": "password123"
+}
+
+###
+@jwt = {{jwt_login.response.body.access_token}}
+
+###
+POST http://localhost:3000/transaction
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "description": "Salario",
+    "amount": 1000.00,
+    "type": "INCOME"
+}
+
+
+###
+GET http://localhost:3000/transaction
+Authorization: Bearer {{jwt}}
+###
+GET http://localhost:3000/transaction/1
+Authorization: Bearer {{jwt}}
+###
+
+PATCH  http://localhost:3000/transaction/1
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "description": "energia"
+}
+
+
+###
+DELETE   http://localhost:3000/transaction/3
+Authorization: Bearer {{jwt}}
