@@ -3,7 +3,7 @@ import DashboardLayout from "../features/dashboard/DashboardLayout";
 import Home from "../features/dashboard/Home";
 import Login from "../features/auth/Login";
 import AuthLayout from "../features/auth/AuthLayout";
-import { Register } from "../features/auth/Register";
+import Register from "@/features/auth/Register";
 
 const RouterConfig = () => {
   return (
