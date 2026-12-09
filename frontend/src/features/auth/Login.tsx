@@ -23,7 +23,7 @@ const Login = () => {
       </CardHeader>
       <CardContent>
         <form>
-          <div className="grid w-full items-center gap-4">
+          <div className="grid w-full items-center  gap-6">
             <div className="flex flex-col space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" type="email" placeholder="user@example.com" />

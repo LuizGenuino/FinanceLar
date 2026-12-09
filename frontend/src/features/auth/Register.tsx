@@ -14,7 +14,7 @@ import { Link } from "react-router";
 
 const Register = () => {
   return (
-    <Card className="relative w-[90vw] max-w-120 overflow-hidden">
+    <Card className="relative w-[90vw] max-w-120 overflow-hidden mb-4">
       <CardHeader>
         <CardTitle className="text-center text-3xl font-bold">
           Criar Conta
@@ -25,7 +25,7 @@ const Register = () => {
       </CardHeader>
       <CardContent>
         <form>
-          <div className="grid w-full items-center gap-4">
+          <div className="grid w-full items-center gap-6">
             <div className="flex flex-col space-y-2">
               <Label htmlFor="name">Nome</Label>
               <Input id="name" type="text" placeholder="Seu Nome" />
