@@ -1,7 +1,7 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import counter from './counter'
 
-const reducer = combineReducers({counter})
+const reducer = combineReducers({ counter })
 
 export const store = configureStore({
     reducer

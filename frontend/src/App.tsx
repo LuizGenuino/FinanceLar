@@ -1,5 +1,5 @@
 import { BrowserRouter } from "react-router";
-import RouterConfig from "./routers/routerConfig";
+import RouterConfig from "./routers/RouterConfig";
 
 function App() {
 

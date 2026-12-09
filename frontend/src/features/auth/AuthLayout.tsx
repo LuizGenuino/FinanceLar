@@ -1,10 +1,8 @@
-import React from "react";
 import { Outlet } from "react-router";
 
 const AuthLayout = () => {
   return (
-    <div>
-      AuthLayout
+    <div className="flex justify-center items-center w-screen h-screen bg-accent">
       <Outlet />
     </div>
   );
