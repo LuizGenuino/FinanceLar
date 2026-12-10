@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
@@ -25,6 +25,7 @@ const formSchema = z.object({
 });
 
 const Login = () => {
+    const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -53,6 +54,9 @@ const Login = () => {
       password: data.password,
     }).unwrap();
     console.log(response);
+    if(response.access_token && response.user) {
+        navigate('/home')
+    }
   };
 
   type FormValues = z.infer<typeof formSchema>;
