@@ -1,6 +1,7 @@
 import type { authResponse } from "@/lib/types";
 import { createSlice } from "@reduxjs/toolkit";
 import { baseApi } from "./api";
+import { redirect } from "react-router";
 
 
 function getLocalStorageByKey(): authResponse {
@@ -48,15 +49,18 @@ const slice = createSlice({
                 role: null,
                 familyId: null
             }
+            window.localStorage.removeItem('FianceLar@access_token')
+            window.localStorage.removeItem('FianceLar@user')
         }
     },
     extraReducers(builder) {
         builder.addMatcher(
             authApi.endpoints.login.matchFulfilled, (state, { payload }) => {
-                console.log(state)
-                console.log(payload)
                 state.access_token = payload.access_token
                 state.user = payload.user
+                window.localStorage.setItem('FianceLar@access_token', JSON.stringify(payload.user))
+                window.localStorage.setItem('FianceLar@user', payload.access_token)
+                redirect('/login')
             }
         )
     },
@@ -76,5 +80,7 @@ export const authApi = baseApi.injectEndpoints({
         })
     })
 })
+
+export const { logout } = slice.actions
 
 export const { useLoginMutation } = authApi

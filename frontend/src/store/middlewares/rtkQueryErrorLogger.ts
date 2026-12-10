@@ -1,11 +1,18 @@
-import { isFulfilled, isRejectedWithValue, type Middleware } from "@reduxjs/toolkit";
+import { isFulfilled, isRejectedWithValue, type Middleware, type MiddlewareAPI } from "@reduxjs/toolkit";
 import { toast } from "sonner";
+import { logout } from "../user";
 
-export const rtkQueryFeedbackMiddleware: Middleware = () => next => action => {
+export const rtkQueryFeedbackMiddleware: Middleware = ({ dispatch }: MiddlewareAPI) => next => action => {
+    console.group('aqui')
+    console.log(action)
+    console.groupEnd()
     if (isRejectedWithValue(action)) {
-        // 
-        const errorMessage = (action.payload as any)?.data?.message || "Ocorreu um erro inesperado"  // eslint-disable-line
 
+        if ((action.payload as any)?.status === 401) {// eslint-disable-line 
+            dispatch(logout())
+        }
+
+        const errorMessage = (action.payload as any)?.data?.message || "Ocorreu um erro inesperado"  // eslint-disable-line
         toast.error(errorMessage)
     }
 

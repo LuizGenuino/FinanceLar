@@ -10,8 +10,8 @@ const RouterConfig = () => {
   return (
     <Routes>
       <Route element={<ProtectedRoute />}>
-        <Route path="home" element={<DashboardLayout />}>
-          <Route index element={<Home />} />
+        <Route  element={<DashboardLayout />}>
+          <Route path="home" element={<Home />} />
         </Route>
       </Route>
       <Route path="login" element={<AuthLayout />}>
