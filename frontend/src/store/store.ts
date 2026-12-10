@@ -1,10 +1,12 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
-import counter from './counter'
+import api from './api'
+import user from './user'
 
-const reducer = combineReducers({ counter })
+const reducer = combineReducers({ api: api.reducer, user })
 
 export const store = configureStore({
-    reducer
+    reducer,
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(api.middleware)
 })
 
 export type RootState = ReturnType<typeof store.getState>

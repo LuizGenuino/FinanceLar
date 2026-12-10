@@ -95,12 +95,18 @@ export class UsersService {
 
         await this.findOne(id)
 
+        const data: UpdateUserDto = {
+            email: updateUserDto.email && updateUserDto.email,
+            name: updateUserDto.name && updateUserDto.name,
+            password: updateUserDto.password && bcrypt.hashSync(updateUserDto.password, 10),
+        }
+
         return this.prismaService.user.update({
             where: {
                 id,
                 AND: [accessibleBy(ability, 'update').ofType('User')]
             },
-            data: updateUserDto,
+            data: data,
             omit: {
                 password: true,
             },
@@ -122,7 +128,7 @@ export class UsersService {
                 AND: [accessibleBy(ability, 'delete').ofType('User')]
             },
         });
-        
+
         return
     }
 }

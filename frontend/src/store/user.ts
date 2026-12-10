@@ -1,0 +1,65 @@
+import type { authResponse } from "@/lib/types";
+import { createSlice } from "@reduxjs/toolkit";
+import api from "./api";
+
+
+function getLocalStorageByKey(): authResponse {
+    const data = window.localStorage.getItem('FianceLar@user')
+    const access_token = window.localStorage.getItem('FianceLar@access_token')
+
+    if (!data || !access_token) {
+        return {
+            access_token: '',
+            user: {
+                id: null,
+                name: '',
+                email: '',
+                active: false,
+                role: null,
+                familyId: null
+            }
+        }
+    }
+    const user: authResponse['user'] = JSON.parse(data)
+
+
+    return {
+        access_token,
+        user
+    }
+}
+
+const initialState: authResponse = {
+    ...getLocalStorageByKey()
+}
+
+
+const slice = createSlice({
+    name: 'user',
+    initialState,
+    reducers: {
+        logout: (state) => {
+            state.access_token = ''
+            state.user = {
+                id: null,
+                name: '',
+                email: '',
+                active: false,
+                role: null,
+                familyId: null
+            }
+        }
+    },
+    extraReducers(builder) {
+        builder.addMatcher(
+            api.endpoints.login.matchFulfilled, (state, { payload }) => {
+                console.log(state)
+                console.log(payload)
+                state.access_token = payload.access_token
+                state.user = payload.user
+            }
+        )
+    },
+})
+
+export default slice.reducer
