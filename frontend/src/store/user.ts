@@ -58,8 +58,8 @@ const slice = createSlice({
             authApi.endpoints.login.matchFulfilled, (state, { payload }) => {
                 state.access_token = payload.access_token
                 state.user = payload.user
-                window.localStorage.setItem('FianceLar@access_token', JSON.stringify(payload.user))
-                window.localStorage.setItem('FianceLar@user', payload.access_token)
+                window.localStorage.setItem('FianceLar@access_token', payload.access_token)
+                window.localStorage.setItem('FianceLar@user', JSON.stringify(payload.user))
                 redirect('/login')
             }
         )

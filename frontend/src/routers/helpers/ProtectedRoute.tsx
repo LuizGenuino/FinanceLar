@@ -1,7 +1,7 @@
 import { useAppSelector } from "@/hooks/useRedux";
 import type { Role } from "@/lib/types";
 import type { RootState } from "@/store/store";
-import { Navigate } from "react-router";
+import { Navigate, Outlet } from "react-router";
 
 type ProtectedRouteProps = {
   allowedRoles?: Role[];
@@ -21,14 +21,14 @@ const ProtectedRoute = ({
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role as Role)) {
-    return <Navigate to="/home" />;
+    return <Navigate to="/unauthorized" />;
   }
 
   if (unauthorizedRoles && unauthorizedRoles.includes(user.role as Role)) {
-    return <Navigate to="/home" />;
+    return <Navigate to="/unauthorized" />;
   }
 
-  return <Navigate to="/home" />;
+  return <Outlet />;
 };
 
 export default ProtectedRoute;
