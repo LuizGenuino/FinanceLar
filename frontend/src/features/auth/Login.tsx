@@ -14,7 +14,7 @@ import { Link } from "react-router";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { useLoginMutation } from "@/store/api";
+import { useLoginMutation } from "@/store/user";
 
 const formSchema = z.object({
   email: z.email("Deve ser um E-mail valido").max(60),
@@ -62,7 +62,7 @@ const Login = () => {
       <Card className="relative w-[90vw] max-w-120 overflow-hidden mb-4">
         <CardHeader>
           <CardTitle className="text-center text-3xl font-bold">
-            Login
+            Entrar
           </CardTitle>
           <CardDescription className="text-center">
             Informe as credenciais cadastrado para realizar o Login
