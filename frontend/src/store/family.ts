@@ -55,9 +55,9 @@ export default slice.reducer
 
 export const familyApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getFamilyById: builder.query<FamilyResponse, { id: number }>({
+        getFamilyById: builder.query<FamilyResponse, { id: number | null}>({
             query: (payload) => ({
-                url: '/family/' + payload.id,
+                url: '/family/' + payload?.id,
                 method: 'GET',
             }),
             providesTags: ["family"]

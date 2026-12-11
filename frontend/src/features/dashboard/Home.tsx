@@ -5,8 +5,6 @@ import ResumeFamilyHome from "./components/ResumeFamilyHome";
 const Home = () => {
   const { user } = useAppSelector((state) => state.user);
 
-  console.log(user);
-
   return (
     <div className="flex flex-col justify-center items-center h-full">
       <section className="p-2 mt-2">
