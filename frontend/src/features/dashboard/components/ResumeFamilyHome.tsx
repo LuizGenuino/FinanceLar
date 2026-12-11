@@ -100,7 +100,7 @@ const ResumeFamilyHome = () => {
           <p>Total de Ganhos Fixo: {totalFixedIncomes}</p>
         </div>
         <div className="flex h-[500px] w-full flex-col overflow-hidden">
-          <p>Transações</p>
+          <p>Transações do Mes</p>
           <div
             className={
               "relative flex h-[500px] overflow-y-auto w-full flex-col  p-2"
