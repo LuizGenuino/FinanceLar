@@ -18,7 +18,9 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { useAppDispatch } from "@/hooks/useRedux"
 import type { authUserResponse } from "@/lib/types"
+import { logout } from "@/store/user"
 import { IconSelector, IconRosetteDiscountCheck,  IconBell, IconLogout, IconUser, IconSettings } from "@tabler/icons-react"
 
 export function NavUser({
@@ -27,6 +29,7 @@ export function NavUser({
   user: authUserResponse
 }) {
   const { isMobile } = useSidebar()
+  const dispatch = useAppDispatch()
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -82,7 +85,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => dispatch(logout())}>
               <IconLogout
               />
               Sair
