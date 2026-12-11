@@ -20,12 +20,12 @@ export type AuthUserResponse = {
 }
 
 export type FamilyResponse = {
-    id: number;
+    id: number | null;
     name: string;
     active: boolean;
     inviteCode: string;
     users: FamilyUserResponse[];
-    budget: FamilyBudgetResponse;
+    budget: FamilyBudgetResponse | null;
     fixedExpenses: FamilyFixedExpenseResponse[];
     fixedIncomes: FamilyFixedIncomeResponse[];
     transactions: FamilyTransactionResponse[];

@@ -66,6 +66,7 @@ const slice = createSlice({
     },
 })
 
+export const { logout } = slice.actions
 export default slice.reducer
 
 export const authApi = baseApi.injectEndpoints({
@@ -81,6 +82,5 @@ export const authApi = baseApi.injectEndpoints({
     })
 })
 
-export const { logout } = slice.actions
 
 export const { useLoginMutation } = authApi

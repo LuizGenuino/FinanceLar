@@ -38,22 +38,13 @@ const Login = () => {
     },
   });
 
-  const [login, options] = useLoginMutation();
-
-//   {
-//     "email": "user2@example.com",
-//     "password": "password123"
-// }
-
-  console.log(options);
+  const [login] = useLoginMutation();
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
-    console.log(data);
     const response = await login({
       email: data.email,
       password: data.password,
     }).unwrap();
-    console.log(response);
     if(response.access_token && response.user) {
         navigate('/home')
     }
