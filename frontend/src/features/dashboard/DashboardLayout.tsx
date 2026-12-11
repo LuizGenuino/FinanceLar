@@ -9,9 +9,8 @@ import { Outlet, useLocation } from "react-router";
 
 const DashboardLayout = () => {
     const location = useLocation()
-    console.log(location)
     const page = location.pathname.replace('/', '')
-    console.log(page)
+
   return (
     <SidebarProvider>
       <AppSidebar />

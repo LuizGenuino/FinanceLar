@@ -1,17 +1,26 @@
-import * as React from "react"
+import * as React from "react";
 
-import { NavMain } from "@/features/dashboard/layout/nav-main"
-import { NavProjects } from "@/features/dashboard/layout/nav-projects"
-import { NavUser } from "@/features/dashboard/layout/nav-user"
-import { TeamSwitcher } from "@/features/dashboard/layout/team-switcher"
+import { NavMain } from "@/features/dashboard/layout/nav-main";
+import { NavProjects } from "@/features/dashboard/layout/nav-projects";
+import { NavUser } from "@/features/dashboard/layout/nav-user";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
-} from "@/components/ui/sidebar"
-import { IconLayoutRows, IconWaveSine, IconCommand, IconTerminal2, IconRobot, IconBook, IconSettings, IconFrame, IconChartPie, IconMap } from "@tabler/icons-react"
+  useSidebar,
+} from "@/components/ui/sidebar";
+import {
+  IconTerminal2,
+  IconChartPie,
+  IconHome,
+  IconUsersGroup,
+  IconMoneybagMoveBack,
+  IconCashBanknote,
+} from "@tabler/icons-react";
+import Logo from "@/assets/logo.webp";
+import Icon from "@/assets/icone.webp";
 
 // This is sample data.
 const data = {
@@ -20,48 +29,47 @@ const data = {
     email: "m@example.com",
     avatar: "/avatars/shadcn.jpg",
   },
-  teams: [
+
+  menu: [
     {
-      name: "Acme Inc",
-      logo: (
-        <IconLayoutRows
-        />
-      ),
-      plan: "Enterprise",
+      name: "Inicio",
+      url: "/",
+      icon: <IconHome />,
     },
     {
-      name: "Acme Corp.",
-      logo: (
-        <IconWaveSine
-        />
-      ),
-      plan: "Startup",
+      name: "Familia",
+      url: "/family",
+      icon: <IconUsersGroup />,
     },
     {
-      name: "Evil Corp.",
-      logo: (
-        <IconCommand
-        />
-      ),
-      plan: "Free",
+      name: "Rendas",
+      url: "/fixeld-income",
+      icon: <IconCashBanknote />,
+    },
+    {
+      name: "Despesas",
+      url: "/fixed-expense",
+      icon: <IconMoneybagMoveBack />,
+    },
+    {
+      name: "Relatório",
+      url: "/dashboard",
+      icon: <IconChartPie />,
     },
   ],
-  navMain: [
+  settings: [
     {
-      title: "Playground",
+      title: "Familia",
       url: "#",
-      icon: (
-        <IconTerminal2
-        />
-      ),
-      isActive: true,
+      icon: <IconTerminal2 />,
+      isActive: false,
       items: [
         {
-          title: "History",
+          title: "Membros",
           url: "#",
         },
         {
-          title: "Starred",
+          title: "Convites",
           url: "#",
         },
         {
@@ -71,122 +79,44 @@ const data = {
       ],
     },
     {
-      title: "Models",
+      title: "Usuarios",
       url: "#",
-      icon: (
-        <IconRobot
-        />
-      ),
+      icon: <IconTerminal2 />,
+
       items: [
         {
-          title: "Genesis",
+          title: "Membros",
           url: "#",
         },
         {
-          title: "Explorer",
+          title: "Convites",
           url: "#",
         },
         {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: (
-        <IconBook
-        />
-      ),
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: (
-        <IconSettings
-        />
-      ),
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
+          title: "Settings",
           url: "#",
         },
       ],
     },
   ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: (
-        <IconFrame
-        />
-      ),
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: (
-        <IconChartPie
-        />
-      ),
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: (
-        <IconMap
-        />
-      ),
-    },
-  ],
-}
+};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { state } = useSidebar();
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <img src={state === "expanded" ? Logo : Icon} alt="Logo" />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        <NavProjects projects={data.menu} />
+        <NavMain items={data.settings} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  )
+  );
 }
