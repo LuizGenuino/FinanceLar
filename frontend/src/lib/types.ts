@@ -5,6 +5,8 @@ export type Role =
     "INVITED" |
     "USER";
 
+export type TransactionType = 'EXPENSE' |  'INCOME'
+
 export type AuthResponse = {
     access_token: string,
     user: AuthUserResponse
@@ -67,6 +69,8 @@ export type FamilyTransactionResponse = {
     id: number;
     description: string;
     amount: number;
+    type: TransactionType
+    date: string;
+    userId: number
     familyId: number;
-    createdBy: number;
 };

@@ -6,7 +6,7 @@ const Home = () => {
   const { user } = useAppSelector((state) => state.user);
 
   return (
-    <div className="flex flex-col justify-center items-center h-full">
+    <div className=" items-center h-full w-full">
       <section className="p-2 mt-2">
         <h1 className="text-center text-3xl sm:text-5xl font-bold text-primary">
           Seja Bem Vindo, {user.name}!
