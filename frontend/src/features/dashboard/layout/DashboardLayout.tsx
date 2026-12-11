@@ -3,7 +3,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { AppSidebar } from "./layout/app-sidebar";
+import { AppSidebar } from "./app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { Outlet, useLocation } from "react-router";
 

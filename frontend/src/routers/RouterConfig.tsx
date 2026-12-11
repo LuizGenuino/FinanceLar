@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router";
-import DashboardLayout from "../features/dashboard/DashboardLayout";
+import DashboardLayout from "../features/dashboard/layout/DashboardLayout";
 import Home from "../features/dashboard/Home";
 import Login from "../features/auth/Login";
 import AuthLayout from "../features/auth/AuthLayout";
