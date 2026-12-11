@@ -7,6 +7,7 @@ import { PrismaExceptionFilter } from './prisma/filters/prisma-exception.filter.
 async function bootstrap() {
     const app = await NestFactory.create(AppModule, {
         instrument: ObserveInstrument,
+        cors: true
     });
 
     const config = new DocumentBuilder()
@@ -23,6 +24,9 @@ async function bootstrap() {
     app.useGlobalFilters(
         new PrismaExceptionFilter()
     )
+
+
+
 
     await app.listen(process.env.PORT ?? 3000);
 }

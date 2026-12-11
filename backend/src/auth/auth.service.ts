@@ -13,7 +13,7 @@ export class AuthService {
         const user = await this.prismaService.user.findUnique({
             where: {
                 email: signInDto.email
-            }
+            },
         });
 
         if (!user) {
@@ -27,7 +27,9 @@ export class AuthService {
 
         const accessToken = this.jwtService.sign({ userId: user.id, role: user.role });
 
-        return { access_token: accessToken };
+        const { password, ...data } = user;
+
+        return { access_token: accessToken, user: data };
     }
 
     async signUp(signUpDto: SignUpDto) {
