@@ -21,6 +21,8 @@ import {
 } from "@tabler/icons-react";
 import Logo from "@/assets/logo.webp";
 import Icon from "@/assets/icone.webp";
+import { useAppSelector } from "@/hooks/useRedux";
+import type { RootState } from "@/store/store";
 
 // This is sample data.
 const data = {
@@ -103,6 +105,7 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { state } = useSidebar();
+  const { user } = useAppSelector((state: RootState) => state.user);
 
   return (
     <Sidebar collapsible="icon" {...props}>
@@ -114,7 +117,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain items={data.settings} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={user} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

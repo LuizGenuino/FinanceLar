@@ -3,7 +3,6 @@
 import {
   Avatar,
   AvatarFallback,
-  AvatarImage,
 } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -19,16 +18,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { IconSelector, IconSparkles, IconRosetteDiscountCheck, IconCreditCard, IconBell, IconLogout } from "@tabler/icons-react"
+import type { authUserResponse } from "@/lib/types"
+import { IconSelector, IconRosetteDiscountCheck,  IconBell, IconLogout, IconUser, IconSettings } from "@tabler/icons-react"
 
 export function NavUser({
   user,
 }: {
-  user: {
-    name: string
-    email: string
-    avatar: string
-  }
+  user: authUserResponse
 }) {
   const { isMobile } = useSidebar()
   return (
@@ -37,8 +33,9 @@ export function NavUser({
         <DropdownMenuTrigger>
           <SidebarMenuButton size="lg" className="aria-expanded:bg-muted">
             <Avatar>
-              <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarFallback>
+                <IconUser />
+              </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
@@ -55,8 +52,9 @@ export function NavUser({
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                   <Avatar>
-                    <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback>CN</AvatarFallback>
+                    <AvatarFallback>
+                        <IconUser />
+                    </AvatarFallback>
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-medium">{user.name}</span>
@@ -68,34 +66,26 @@ export function NavUser({
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <IconSparkles
-                />
-                Upgrade to Pro
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
                 <IconRosetteDiscountCheck
                 />
-                Account
+                Perfil
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconCreditCard
+                <IconSettings
                 />
-                Billing
+                Configurações
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <IconBell
                 />
-                Notifications
+                Notificações
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <IconLogout
               />
-              Log out
+              Sair
             </DropdownMenuItem>
           </DropdownMenu>
         </DropdownMenuTrigger>
