@@ -68,7 +68,7 @@ export const familyApi = baseApi.injectEndpoints({
                 method: 'POST',
                 body: payload
             }),
-            invalidatesTags: ['transaction', 'family']
+            invalidatesTags: ['family']
         })
     })
 })

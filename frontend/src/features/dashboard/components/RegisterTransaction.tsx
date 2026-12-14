@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,7 +16,10 @@ import {
 } from "@/components/ui/select";
 
 import type { TransactionType } from "@/lib/types";
-import { useRegisterTransactionMutation } from "@/store/family";
+import {
+  useGetFamilyByIdQuery,
+  useRegisterTransactionMutation,
+} from "@/store/family";
 
 // Validation
 const formSchema = z.object({
@@ -54,11 +56,14 @@ const defaultValues: FormValues = {
   type: "EXPENSE",
 };
 
-const RegisterTransaction = () => {
+const RegisterTransaction = ({ familyId }: { familyId: number }) => {
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const [registerTransaction, { isLoading }] =
-    useRegisterTransactionMutation();
+  const { refetch: refetchFamily } = useGetFamilyByIdQuery(
+    { id: familyId },
+    { skip: !familyId },
+  );
+  const [registerTransaction, { isLoading }] = useRegisterTransactionMutation();
 
   const {
     control,
@@ -76,6 +81,7 @@ const RegisterTransaction = () => {
 
     try {
       await registerTransaction(data).unwrap();
+      await refetchFamily();
 
       reset(defaultValues);
     } catch {
@@ -97,10 +103,7 @@ const RegisterTransaction = () => {
           name="type"
           control={control}
           render={({ field }) => (
-            <Select
-              value={field.value}
-              onValueChange={field.onChange}
-            >
+            <Select value={field.value} onValueChange={field.onChange}>
               <SelectTrigger
                 id="type"
                 className="w-[180px]"

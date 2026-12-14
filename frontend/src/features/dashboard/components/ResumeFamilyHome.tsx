@@ -136,7 +136,7 @@ const ResumeFamilyHome = () => {
         </Item>
       </section>
       <section className="p-2">
-         {window.screen.width > 600 && <RegisterTransaction />}
+         {window.screen.width > 600 && <RegisterTransaction familyId={family.id!} />}
         {window.screen.width <= 600 && <Sheet>
           <SheetTrigger
             render={
@@ -153,7 +153,7 @@ const ResumeFamilyHome = () => {
               <SheetTitle>Cadastrar Transações</SheetTitle>
             </SheetHeader>
             <div className="no-scrollbar overflow-y-auto px-4">
-              <RegisterTransaction />
+              <RegisterTransaction familyId={family.id!}/>
             </div>
             <SheetFooter>
               <SheetClose
