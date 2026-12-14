@@ -1,19 +1,23 @@
-import { currency } from "@/helpers"
-import type { IconProps } from "@tabler/icons-react"
-import React from "react"
+import { currencyFormat } from "@/helpers";
+import type { IconProps } from "@tabler/icons-react";
+import React from "react";
 
-export type KPICardAnimationType =  {
-    icon: React.ComponentType<IconProps & React.RefAttributes<SVGSVGElement>>
-    title: string
-    value: number
-    color: string
-}
+export type KPICardAnimationType = {
+  icon: React.ComponentType<IconProps & React.RefAttributes<SVGSVGElement>>;
+  title: string;
+  value: number;
+  color: string;
+};
 
-
-const KPICardAnimation = ({icon: Icon, title, value, color}: KPICardAnimationType) => {
+const KPICardAnimation = ({
+  icon: Icon,
+  title,
+  value,
+  color,
+}: KPICardAnimationType) => {
   return (
     <figure
-      className={`relative h-full w-64 cursor-pointer overflow-hidden rounded-xl border p-4 bg-${color}-200 text-${color}-900`}
+      className={`relative h-full w-64 cursor-pointer overflow-hidden rounded-xl border p-4 bg-${color}-100 text-${color}-950`}
     >
       <div className="flex flex-row items-center gap-2">
         <Icon />
@@ -23,9 +27,9 @@ const KPICardAnimation = ({icon: Icon, title, value, color}: KPICardAnimationTyp
           </figcaption>
         </div>
       </div>
-      <blockquote className="mt-2 text-sm">{currency(value)}</blockquote>
+      <blockquote className="mt-2 text-sm">{currencyFormat(value)}</blockquote>
     </figure>
-  )
-}
+  );
+};
 
-export default KPICardAnimation
+export default KPICardAnimation;

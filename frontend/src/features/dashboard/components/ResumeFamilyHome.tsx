@@ -1,6 +1,6 @@
 import { AnimatedList } from "@/components/ui/animated-list";
 import { useAppSelector } from "@/hooks/useRedux";
-import Notification from "./Notification";
+import Transactions from "./Transactions";
 import {
   Item,
   ItemContent,
@@ -23,38 +23,6 @@ import type { TransactionType } from "@/lib/types";
 import { useState } from "react";
 import { Marquee } from "@/components/ui/marquee";
 import ReviewCard, { type KPICardAnimationType } from "./KPICardAnimation";
-
-let notifications = [
-  {
-    name: "Payment received",
-    description: "Magic UI",
-    time: "15m ago",
-    icon: "💸",
-    color: "#00C9A7",
-  },
-  {
-    name: "User signed up",
-    description: "Magic UI",
-    time: "10m ago",
-    icon: "👤",
-    color: "#FFB800",
-  },
-  {
-    name: "New message",
-    description: "Magic UI",
-    time: "5m ago",
-    icon: "💬",
-    color: "#FF3D71",
-  },
-  {
-    name: "New event",
-    description: "Magic UI",
-    time: "2m ago",
-    icon: "🗞️",
-    color: "#1E86FF",
-  },
-];
-notifications = Array.from({ length: 10 }, () => notifications).flat();
 
 const ResumeFamilyHome = () => {
   const [copy, setCopy] = useState(false);
@@ -86,7 +54,7 @@ const ResumeFamilyHome = () => {
       title: "Total de Ganhos Fixo",
       value: totalFixedIncomes,
       icon: IconCash,
-      color: "teal",
+      color: "blue",
     },
     {
       title: "Limite de Despesas Fixas",
@@ -157,7 +125,7 @@ const ResumeFamilyHome = () => {
         </Item>
       </section>
       <section className="p-4 grid grid-cols-1 sm:grid-cols-2">
-        <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
+        <div className="relative overflow-hidden">
           <Marquee pauseOnHover>
             {limits.map((review) => (
               <ReviewCard key={review.title} {...review} />
@@ -169,21 +137,16 @@ const ResumeFamilyHome = () => {
             ))}
           </Marquee>
         </div>
-        {/* <div>
-
-          <p>Total de gasto atual: {totalTransactions["EXPENSE"]}</p>
-          <p>Total de gasto atual: {totalTransactions["INCOME"]}</p>
-        </div> */}
-        <div className="flex h-[500px] w-full flex-col overflow-hidden">
-          <p>Transações do Mes</p>
+        <div className="flex h-[60vh] w-full flex-col overflow-hidden">
+          <p className="text-center font-extrabold">Transações do Mes</p>
           <div
             className={
-              "relative flex h-[500px] overflow-y-auto w-full flex-col  p-2"
+              "relative flex  overflow-y-auto w-full flex-col  p-2"
             }
           >
             <AnimatedList>
-              {notifications.map((item, idx) => (
-                <Notification {...item} key={idx} />
+              {family.transactions.map((item, idx) => (
+                <Transactions {...item} key={idx} />
               ))}
             </AnimatedList>
           </div>
