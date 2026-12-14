@@ -4,7 +4,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email": "user1@example.com",
+    "email": "user@example.com",
     "password": "password123"
 }
 
@@ -18,7 +18,7 @@ Content-Type: application/json
 
 {
     "description": "Salario",
-    "amount": 1000.00
+    "amount": 7000.00
 }
 
 
