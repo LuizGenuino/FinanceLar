@@ -9,6 +9,15 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
   IconCash,
   IconCashBanknoteDown,
   IconCashBanknoteOff,
@@ -23,6 +32,8 @@ import type { TransactionType } from "@/lib/types";
 import { useState } from "react";
 import { Marquee } from "@/components/ui/marquee";
 import ReviewCard, { type KPICardAnimationType } from "./KPICardAnimation";
+import RegisterTransaction from "./RegisterTransaction";
+import { Button } from "@/components/ui/button";
 
 const ResumeFamilyHome = () => {
   const [copy, setCopy] = useState(false);
@@ -124,8 +135,36 @@ const ResumeFamilyHome = () => {
           </ItemContent>
         </Item>
       </section>
-      <section className="p-4 grid grid-cols-1 sm:grid-cols-2">
-        <div className="relative overflow-hidden">
+      <section className="p-2">
+         {window.screen.width > 600 && <RegisterTransaction />}
+        {window.screen.width <= 600 && <Sheet>
+          <SheetTrigger
+            render={
+              <Button variant="outline" className="capitalize">
+                Cadastrar Transação
+              </Button>
+            }
+          />
+          <SheetContent
+            side={"top"}
+            className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
+          >
+            <SheetHeader>
+              <SheetTitle>Cadastrar Transações</SheetTitle>
+            </SheetHeader>
+            <div className="no-scrollbar overflow-y-auto px-4">
+              <RegisterTransaction />
+            </div>
+            <SheetFooter>
+              <SheetClose
+                render={<Button variant="outline">Cancelar</Button>}
+              />
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>}
+      </section>
+      <section className="p-4 grid grid-cols-1 sm:grid-cols-3">
+        <div className="relative overflow-hidden col-span-2">
           <Marquee pauseOnHover>
             {limits.map((review) => (
               <ReviewCard key={review.title} {...review} />
@@ -137,12 +176,10 @@ const ResumeFamilyHome = () => {
             ))}
           </Marquee>
         </div>
-        <div className="flex h-[60vh] w-full flex-col overflow-hidden">
+        <div className="flex h-[60vh] w-full flex-col  overflow-hidden">
           <p className="text-center font-extrabold">Transações do Mes</p>
           <div
-            className={
-              "relative flex  overflow-y-auto w-full flex-col  p-2"
-            }
+            className={"relative flex  overflow-y-auto w-full flex-col  p-2"}
           >
             <AnimatedList>
               {family.transactions.map((item, idx) => (

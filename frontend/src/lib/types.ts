@@ -74,3 +74,9 @@ export type FamilyTransactionResponse = {
     userId: number
     familyId: number;
 };
+
+export type RegisterTransactionForm = {
+    description: string,
+    amount: number, 
+    type: string
+}
