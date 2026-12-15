@@ -1,4 +1,4 @@
-import type { FamilyResponse, FamilyTransactionResponse, RegisterTransactionForm } from "@/lib/types";
+import type { FamilyResponse } from "@/lib/types";
 import { createSlice } from "@reduxjs/toolkit";
 import { baseApi } from "./api";
 
@@ -55,22 +55,22 @@ export default slice.reducer
 
 export const familyApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getFamilyById: builder.query<FamilyResponse, { id: number | null}>({
+        getFamilyById: builder.query<FamilyResponse, { id: number | null }>({
             query: (payload) => ({
                 url: '/family/' + payload?.id,
                 method: 'GET',
             }),
             providesTags: ["family"]
         }),
-        registerTransaction: builder.mutation<FamilyTransactionResponse, RegisterTransactionForm>({
+        postFamily: builder.mutation<FamilyResponse, { name: string, inviteCode: string }>({
             query: (payload) => ({
-                url: 'transaction',
+                url: 'family',
                 method: 'POST',
                 body: payload
             }),
             invalidatesTags: ['family']
-        })
+        }),
     })
 })
 
-export const { useGetFamilyByIdQuery, useRegisterTransactionMutation } = familyApi
+export const { useGetFamilyByIdQuery, usePostFamilyMutation } = familyApi

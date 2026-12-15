@@ -8,16 +8,21 @@ import { IconPlus, IconKey, IconUsers } from "@tabler/icons-react";
 import { useState } from "react";
 import JoinFamily from "./components/JoinFamily";
 import RequestFamily from "./components/RequestFamily";
+import { useGetFamilyByIdQuery } from "@/store/family";
 
 const Family = () => {
   const [activeTab, setActiveTab] = useState("create");
 
-  const { user } = useAppSelector((state) => state.user);
+  const { id } = useAppSelector((state) => state.family);
+
+    const { refetch: refetchFamily } = useGetFamilyByIdQuery(
+      { id: id },
+      { skip: !id },
+    );
 
   return (
     <div>
-      Family
-      {user.familyId ? (
+      {id ? (
         <p>Gerenciar Familia se for ADMIN ou apenas Visualizar se for Membro</p>
       ) : (
         <div className="mx-auto w-full max-w-4xl space-y-6 p-4">
@@ -60,7 +65,7 @@ const Family = () => {
 
             {/* Create family */}
             <TabsContent value="create">
-              <NewFamily />
+              <NewFamily refetchFamily={refetchFamily}/>
             </TabsContent>
 
             {/* Join family */}

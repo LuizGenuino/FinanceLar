@@ -43,10 +43,10 @@ export type FamilyUserResponse = {
 };
 
 export type FamilyBudgetResponse = {
-    id: number;
-    variableLimit: number;
-    fixedLimit: number;
-    familyId: number;
+    id: number | null;
+    variableLimit: number | null;
+    fixedLimit: number | null;
+    familyId: number | null;
 };
 
 export type FamilyFixedExpenseResponse = {
@@ -66,13 +66,13 @@ export type FamilyFixedIncomeResponse = {
 };
 
 export type FamilyTransactionResponse = {
-    id: number;
+    id: number | null;
     description: string;
     amount: number;
     type: TransactionType
     date: string;
-    userId: number
-    familyId: number;
+    userId: number | null
+    familyId: number | null;
 };
 
 export type RegisterTransactionForm = {

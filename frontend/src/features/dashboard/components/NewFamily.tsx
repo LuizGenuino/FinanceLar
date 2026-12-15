@@ -15,6 +15,10 @@ import {
 import z from "zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { usePostFamilyMutation } from "@/store/family";
+import { usePostBudgetMutation } from "@/store/budget";
+import { useAppDispatch } from "@/hooks/useRedux";
+import { updatedUserLocal } from "@/store/user";
 
 const formSchema = z.object({
   name: z
@@ -44,7 +48,9 @@ const defaultValues: FormValue = {
   variableLimit: 1000,
 };
 
-const NewFamily = () => {
+const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
+  const [renda, setRenda] = useState<number>();
+
   const {
     register,
     setValue,
@@ -56,10 +62,36 @@ const NewFamily = () => {
     defaultValues,
   });
 
-  const [renda, setRenda] = useState<number>();
+  const dispatch = useAppDispatch();
+
+  const [createFamily, { isLoading: isLoadingFamily }] =
+    usePostFamilyMutation();
+  const [createBudget, { isLoading: isLoadingBudget }] =
+    usePostBudgetMutation();
+
+  const loading = isLoadingBudget || isLoadingFamily;
 
   const onSubmit: SubmitHandler<FormValue> = async (data) => {
-    console.log(data);
+    try {
+      await createFamily({
+        name: data.name,
+        inviteCode: data.inviteCode.toLowerCase(),
+      }).unwrap();
+
+      const response = await createBudget({
+        fixedLimit: data.fixedLimit,
+        variableLimit: data.variableLimit,
+      }).unwrap();
+
+      await dispatch(
+        updatedUserLocal({ key: "familyId", value: response.familyId }),
+      );
+      await refetchFamily();
+
+      reset(defaultValues);
+    } catch {
+      //   toast.error("Não foi possível cadastrar a transação. Tente novamente.");
+    }
   };
 
   const calculateSpendingLimits = () => {
@@ -184,7 +216,6 @@ const NewFamily = () => {
                 type="number"
                 min="0"
                 step="10"
-                required
                 value={renda}
                 onChange={(e) => setRenda(+e.target.value)}
               />
@@ -199,9 +230,9 @@ const NewFamily = () => {
             </div>
           </div>
 
-          <Button type="submit" className="w-full">
+          <Button type="submit" className="w-full" disabled={loading}>
             <IconPlus className="mr-2 size-4" />
-            {[].length > 0 ? "Criando família..." : "Criar minha família"}
+            {loading ? "Criando família..." : "Criar minha família"}
           </Button>
         </form>
       </CardContent>
