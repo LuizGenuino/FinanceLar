@@ -44,6 +44,19 @@ const slice = createSlice({
                 state.transactions = payload.transactions
             }
         )
+        builder.addMatcher(
+            familyApi.endpoints.patchFamily.matchFulfilled, (state, { payload }) => {
+                state.id = payload.id
+                state.name = payload.name
+                state.active = payload.active
+                state.inviteCode = payload.inviteCode
+                state.budget = payload.budget
+                state.users = payload.users
+                state.fixedExpenses = payload.fixedExpenses
+                state.fixedIncomes = payload.fixedIncomes
+                state.transactions = payload.transactions
+            }
+        )
     },
 
 })
@@ -70,7 +83,15 @@ export const familyApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['family']
         }),
+        patchFamily: builder.mutation<FamilyResponse, { id: number, data: { name?: string, inviteCode?: string } }>({
+            query: (payload) => ({
+                url: 'family/' + payload?.id,
+                method: 'PATCH',
+                body: payload.data
+            }),
+            invalidatesTags: ['family']
+        }),
     })
 })
 
-export const { useGetFamilyByIdQuery, usePostFamilyMutation } = familyApi
+export const { useGetFamilyByIdQuery, usePostFamilyMutation, usePatchFamilyMutation } = familyApi

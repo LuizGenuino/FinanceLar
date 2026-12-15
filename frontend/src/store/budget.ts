@@ -29,6 +29,14 @@ const slice = createSlice({
                 state.variableLimit = payload.variableLimit
             }
         )
+        builder.addMatcher(
+            budgetApi.endpoints.patchBudget.matchFulfilled, (state, { payload }) => {
+                state.id = payload.id
+                state.familyId = payload.familyId
+                state.fixedLimit = payload.fixedLimit
+                state.variableLimit = payload.variableLimit
+            }
+        )
     },
 
 })
@@ -48,7 +56,15 @@ export const budgetApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['budget']
         }),
+        patchBudget: builder.mutation<FamilyBudgetResponse, { id: number, data: { variableLimit?: number, fixedLimit?: number } }>({
+            query: (payload) => ({
+                url: 'budget/' + payload?.id,
+                method: 'PATCH',
+                body: payload.data
+            }),
+            invalidatesTags: ['budget']
+        }),
     })
 })
 
-export const { usePostBudgetMutation } = budgetApi
+export const { usePostBudgetMutation, usePatchBudgetMutation } = budgetApi

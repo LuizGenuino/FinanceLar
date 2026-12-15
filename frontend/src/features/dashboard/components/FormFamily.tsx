@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { IconPlus, IconWallet } from "@tabler/icons-react";
 
@@ -15,10 +15,6 @@ import {
 import z from "zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { usePostFamilyMutation } from "@/store/family";
-import { usePostBudgetMutation } from "@/store/budget";
-import { useAppDispatch } from "@/hooks/useRedux";
-import { updatedUserLocal } from "@/store/user";
 
 const formSchema = z.object({
   name: z
@@ -39,7 +35,7 @@ const formSchema = z.object({
     .positive("O valor deve ser maior que zero."),
 });
 
-type FormValue = z.infer<typeof formSchema>;
+export type FormValue = z.infer<typeof formSchema>;
 
 const defaultValues: FormValue = {
   name: "",
@@ -48,12 +44,21 @@ const defaultValues: FormValue = {
   variableLimit: 1000,
 };
 
-const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
+const FormFamily = ({
+  actionFamily,
+  update = null,
+  canEdit = true,
+}: {
+  actionFamily: (data: FormValue) => void;
+  update?: null | FormValue;
+  canEdit?: boolean;
+}) => {
   const [renda, setRenda] = useState<number>();
 
   const {
     register,
     setValue,
+    setValues,
     handleSubmit,
     reset,
     formState: { errors },
@@ -62,33 +67,12 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
     defaultValues,
   });
 
-  const dispatch = useAppDispatch();
-
-  const [createFamily, { isLoading: isLoadingFamily }] =
-    usePostFamilyMutation();
-  const [createBudget, { isLoading: isLoadingBudget }] =
-    usePostBudgetMutation();
-
-  const loading = isLoadingBudget || isLoadingFamily;
-
   const onSubmit: SubmitHandler<FormValue> = async (data) => {
     try {
-      await createFamily({
-        name: data.name,
-        inviteCode: data.inviteCode.toLowerCase(),
-      }).unwrap();
-
-      const response = await createBudget({
-        fixedLimit: data.fixedLimit,
-        variableLimit: data.variableLimit,
-      }).unwrap();
-
-      await dispatch(
-        updatedUserLocal({ key: "familyId", value: response.familyId }),
-      );
-      await refetchFamily();
-
-      reset(defaultValues);
+      await actionFamily(data);
+      if (!update) {
+        reset(defaultValues);
+      }
     } catch {
       //   toast.error("Não foi possível cadastrar a transação. Tente novamente.");
     }
@@ -100,12 +84,23 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
     setValue("variableLimit", renda * 0.3);
   };
 
+  useEffect(() => {
+    if (!update) return;
+    setValues(() => {
+      return { ...update };
+    });
+  }, [update, setValues]);
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Criar nova família</CardTitle>
+        <CardTitle>
+          {update ? "Editar Configurações da Família" : "Criar nova família"}
+        </CardTitle>
         <CardDescription>
-          Defina os dados iniciais e o orçamento financeiro da sua família.
+          {update
+            ? "Edite os dados iniciais e os membros da sua família."
+            : "Defina os dados iniciais e o orçamento financeiro da sua família."}
         </CardDescription>
       </CardHeader>
 
@@ -115,6 +110,7 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
             <Label htmlFor="familyName">Nome da família</Label>
 
             <Input
+              disabled={!canEdit}
               id="familyName"
               placeholder="Ex: Família Silva"
               maxLength={60}
@@ -133,6 +129,7 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
             <Label htmlFor="inviteCode">Código de convite</Label>
 
             <Input
+              disabled={!canEdit}
               id="inviteCode"
               placeholder="Ex: FAMILIA123"
               minLength={6}
@@ -164,6 +161,7 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
                 <Label htmlFor="fixedLimit">Limite de despesas fixas</Label>
 
                 <Input
+                  disabled={!canEdit}
                   id="fixedLimit"
                   type="number"
                   min="0"
@@ -187,6 +185,7 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
                 </Label>
 
                 <Input
+                  disabled={!canEdit}
                   id="variableLimit"
                   type="number"
                   min="0"
@@ -205,39 +204,46 @@ const NewFamily = ({ refetchFamily }: { refetchFamily: () => void }) => {
               </div>
             </div>
           </div>
-          <div className="flex space-y-2  flex-wrap items-center justify-between rounded-lg border p-4">
-            <div className="space-y-2 w-full sm:w-[70%]">
-              <Label htmlFor="variableLimit">
-                Calcular a partir da estimativa da sua renda total
-              </Label>
+          {canEdit && (
+            <div className="flex space-y-2  flex-wrap items-center justify-between rounded-lg border p-4">
+              <div className="space-y-2 w-full sm:w-[70%]">
+                <Label htmlFor="variableLimit">
+                  Calcular a partir da estimativa da sua renda total
+                </Label>
 
-              <Input
-                id="variableLimit"
-                type="number"
-                min="0"
-                step="10"
-                value={renda}
-                onChange={(e) => setRenda(+e.target.value)}
-              />
-              <p className="text-xs text-muted-foreground">
-                Esse valor será usado apenas para o calculo dos limites
-              </p>
+                <Input
+                  id="variableLimit"
+                  type="number"
+                  min="0"
+                  step="10"
+                  value={renda}
+                  onChange={(e) => setRenda(+e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Esse valor será usado apenas para o calculo dos limites
+                </p>
+              </div>
+              <div className="space-y-2 w-full sm:w-[20%]">
+                <Button onClick={calculateSpendingLimits} className="w-full">
+                  Calcular
+                </Button>
+              </div>
             </div>
-            <div className="space-y-2 w-full sm:w-[20%]">
-              <Button onClick={calculateSpendingLimits} className="w-full">
-                Calcular
-              </Button>
-            </div>
-          </div>
+          )}
 
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={!canEdit}>
             <IconPlus className="mr-2 size-4" />
-            {loading ? "Criando família..." : "Criar minha família"}
+            {update ? "Editar Minha Familia" : "Criar minha família"}
           </Button>
+          {!canEdit && (
+            <p className="text-xs text-muted-foreground">
+              Apenas o Administrador pode Editar a Familia
+            </p>
+          )}
         </form>
       </CardContent>
     </Card>
   );
 };
 
-export default NewFamily;
+export default FormFamily;
