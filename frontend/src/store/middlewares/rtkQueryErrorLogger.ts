@@ -3,9 +3,6 @@ import { toast } from "sonner";
 import { logout } from "../user";
 
 export const rtkQueryFeedbackMiddleware: Middleware = ({ dispatch }: MiddlewareAPI) => next => action => {
-    console.group('aqui')
-    console.log(action)
-    console.groupEnd()
     if (isRejectedWithValue(action)) {
 
         if ((action.payload as any)?.status === 401) {// eslint-disable-line 

@@ -4,7 +4,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email": "user2@example.com",
+    "email": "user@example.com",
     "password": "password123"
 }
 
@@ -29,12 +29,12 @@ Authorization: Bearer {{jwt}}
 GET http://localhost:3000/budget/1
 Authorization: Bearer {{jwt}}
 ###
-PATCH  http://localhost:3000/budget/65
+PATCH  http://localhost:3000/budget/7
 Authorization: Bearer {{jwt}}
 Content-Type: application/json
 
 {
-    "variableLimit": 2000.00,
+    "variableLimit": 2000.00
 }
 
 

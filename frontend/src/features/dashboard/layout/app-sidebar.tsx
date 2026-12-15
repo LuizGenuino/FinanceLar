@@ -1,8 +1,6 @@
-import * as React from "react";
-
-import { NavMain } from "@/features/dashboard/layout/nav-main";
-import { NavProjects } from "@/features/dashboard/layout/nav-projects";
 import { NavUser } from "@/features/dashboard/layout/nav-user";
+import { NavMain } from "./nav-main";
+import { NavSystem } from "./nav-system";
 import {
   Sidebar,
   SidebarContent,
@@ -23,6 +21,8 @@ import Logo from "@/assets/logo.webp";
 import Icon from "@/assets/icone.webp";
 import { useAppSelector } from "@/hooks/useRedux";
 import type { RootState } from "@/store/store";
+
+
 
 // This is sample data.
 const data = {
@@ -113,8 +113,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <img src={state === "expanded" ? Logo : Icon} alt="Logo" />
       </SidebarHeader>
       <SidebarContent>
-        <NavProjects projects={data.menu} />
-        <NavMain items={data.settings} />
+        <NavMain items={data.menu} />
+        <NavSystem items={data.settings} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={user} />

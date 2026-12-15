@@ -6,11 +6,23 @@ import {
 import { AppSidebar } from "./app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { Outlet, useLocation } from "react-router";
+import { useAppSelector } from "@/hooks/useRedux";
+import { useGetFamilyByIdQuery } from "@/store/family";
 
 const DashboardLayout = () => {
-    const location = useLocation()
-    const page = location.pathname.replace('/', '')
+  const location = useLocation();
+  const page = location.pathname.replace("/", "");
 
+  const { user, family } = useAppSelector((state) => ({
+    user: state.user.user,
+    family: state.family,
+  }));
+
+  useGetFamilyByIdQuery(
+    { id: user.familyId },
+    { skip: !user.familyId || !!family.id },
+  );
+    
   return (
     <SidebarProvider>
       <AppSidebar />

@@ -1,4 +1,4 @@
-import { AlertDialog } from "@/components/ui/alert-dialog";
+import { AlertDialog, AlertDialogContent } from "@/components/ui/alert-dialog";
 import { Spinner } from "../ui/spinner";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
@@ -18,11 +18,13 @@ const GlobalLoader = () => {
   return (
     <>
       asdsa
-      <AlertDialog defaultOpen size="sm">
+      <AlertDialog defaultOpen >
+        <AlertDialogContent>
         <div className="flex flex-col items-center justify-center">
           <Spinner className="size-12 mb-4" />
           <p>carregando...</p>
         </div>
+        </AlertDialogContent>
       </AlertDialog>
     </>
   );

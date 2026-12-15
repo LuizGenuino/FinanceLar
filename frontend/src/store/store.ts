@@ -1,9 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { baseApi } from './api'
-import user from './user'
 import { rtkQueryFeedbackMiddleware } from './middlewares/rtkQueryErrorLogger'
+import user from './user'
+import family from './family'
 
-const reducer = combineReducers({ api: baseApi.reducer, user })
+const reducer = combineReducers({ api: baseApi.reducer, user, family })
 
 export const store = configureStore({
     reducer,
