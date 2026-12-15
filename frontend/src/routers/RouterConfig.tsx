@@ -6,6 +6,7 @@ import AuthLayout from "../features/auth/AuthLayout";
 import Register from "@/features/auth/Register";
 import ProtectedRoute from "./helpers/ProtectedRoute";
 import NotFoundPage from "./helpers/NotFoundPage";
+import Family from "@/features/dashboard/Family";
 
 const RouterConfig = () => {
   return (
@@ -14,6 +15,7 @@ const RouterConfig = () => {
         <Route path="/" element={<Navigate to="/home" />}/>
         <Route element={<DashboardLayout />}>
           <Route path="home" element={<Home />} />
+          <Route path="family" element={<Family />} />
         </Route>
       </Route>
       <Route path="login" element={<AuthLayout />}>
