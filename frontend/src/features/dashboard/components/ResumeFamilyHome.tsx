@@ -123,7 +123,7 @@ const ResumeFamilyHome = () => {
       title: "Total de Despesas Fixas",
       value: financialSummary.totalFixedExpenses,
       icon: IconCashBanknoteX,
-      color: "rose",
+      color: "indigo",
     },
     {
       title: "Total de Despesas Atuais",
