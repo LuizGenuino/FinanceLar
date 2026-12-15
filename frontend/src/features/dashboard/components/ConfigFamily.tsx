@@ -3,6 +3,7 @@ import FormFamily, { type FormValue } from "./FormFamily";
 import { useGetFamilyByIdQuery, usePatchFamilyMutation } from "@/store/family";
 import { usePatchBudgetMutation, usePostBudgetMutation } from "@/store/budget";
 import { toast } from "sonner";
+import FamilyMembers from "./FamilyMembers";
 
 const ConfigFamily = () => {
   const family = useAppSelector((state) => state.family);
@@ -103,12 +104,13 @@ const ConfigFamily = () => {
   };
 
   return (
-    <div>
+    <div className="flex flex-col gap-4">
       <FormFamily
         actionFamily={editMyFamily}
         canEdit={user.role === "ADMIN"}
         update={form}
       />
+      <FamilyMembers users={family.users} canEdit={user.role === "ADMIN"} update={user.role === "ADMIN"} />
     </div>
   );
 };
