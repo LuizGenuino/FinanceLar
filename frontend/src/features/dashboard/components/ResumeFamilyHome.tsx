@@ -242,7 +242,7 @@ const ResumeFamilyHome = () => {
             ))}
           </Marquee>
         </div>
-        <div className="mt-6">
+        <div className="m-2 mt-6">
           <FamilyMembers users={family.users ?? []} />
         </div>
       </section>
