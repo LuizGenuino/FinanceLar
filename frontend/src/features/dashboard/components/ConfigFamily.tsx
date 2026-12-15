@@ -110,7 +110,11 @@ const ConfigFamily = () => {
         canEdit={user.role === "ADMIN"}
         update={form}
       />
-      <FamilyMembers users={family.users} canEdit={user.role === "ADMIN"} update={user.role === "ADMIN"} />
+      <FamilyMembers
+        users={family.users}
+        canEdit={user.role === "ADMIN"}
+        update={user.role === "ADMIN"}
+      />
     </div>
   );
 };

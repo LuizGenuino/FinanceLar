@@ -104,7 +104,7 @@ const RegisterTransaction = ({ familyId }: { familyId: number }) => {
             <Select value={field.value} onValueChange={field.onChange}>
               <SelectTrigger
                 id="type"
-                className="w-[180px]"
+                className="w-45"
                 aria-invalid={!!errors.type}
               >
                 <SelectValue placeholder="Selecione" />

@@ -45,12 +45,12 @@ const FamilyMembers = ({
         {users.length > 0 ? (
           <div className="space-y-4">
             {users.map((user) => (
-              <div key={user.id} className="flex items-center gap-3">
+              <div key={user.id} className="flex items-center gap-3 flex-wrap">
                 <Avatar className="size-10">
                   <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
                 </Avatar>
 
-                <div className="min-w-0 flex-1">
+                <div className=" min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{user.name}</p>
 
                   <p className="truncate text-xs text-muted-foreground">
@@ -75,7 +75,11 @@ const FamilyMembers = ({
                     {user.active ? "Ativo" : "Inativo"}
                   </span>
                 </div>
-                {canEdit && update && <Button variant={'destructive'} className={"mx-4"}>Remover</Button>}
+                {canEdit && update && (
+                  <Button variant={"destructive"} className={"mx-4"}>
+                    Remover
+                  </Button>
+                )}
               </div>
             ))}
           </div>

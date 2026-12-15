@@ -224,7 +224,7 @@ const FormFamily = ({
                 </p>
               </div>
               <div className="space-y-2 w-full sm:w-[20%]">
-                <Button onClick={calculateSpendingLimits} className="w-full">
+                <Button variant={'link'} onClick={calculateSpendingLimits} className="w-full">
                   Calcular
                 </Button>
               </div>
