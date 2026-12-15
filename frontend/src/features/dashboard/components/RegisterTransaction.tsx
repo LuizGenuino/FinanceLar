@@ -175,7 +175,7 @@ const RegisterTransaction = ({ familyId }: { familyId: number }) => {
       </div>
 
       {/* Submit */}
-      <Button type="submit" isDisabled={isLoading}>
+      <Button type="submit" disabled={isLoading}>
         {isLoading ? "Cadastrando..." : "Cadastrar"}
       </Button>
 

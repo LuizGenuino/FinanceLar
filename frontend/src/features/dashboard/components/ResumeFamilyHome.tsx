@@ -118,7 +118,7 @@ const ResumeFamilyHome = () => {
   return (
     <div className="flex flex-col">
       <section className="flex items-center">
-        <h1 className="font-bold text-3xl mr-4">{family.name}</h1>
+        <h1 className="font-bold text-3xl mr-4 text-primary">{family.name}</h1>
         <Item variant="outline" className="w-auto" size={"sm"}>
           <ItemMedia className="cursor-pointer" onClick={copyFamilyCode}>
             {!copy ? (
