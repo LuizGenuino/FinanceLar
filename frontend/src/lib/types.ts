@@ -28,8 +28,8 @@ export type FamilyResponse = {
     inviteCode: string;
     users: FamilyUserResponse[];
     budget: FamilyBudgetResponse | null;
-    fixedExpenses: FamilyFixedExpenseResponse[];
-    fixedIncomes: FamilyFixedIncomeResponse[];
+    fixedExpenses: FamilyFixedOperationResponse[];
+    fixedIncomes: FamilyFixedOperationResponse[];
     transactions: FamilyTransactionResponse[];
 };
 
@@ -49,15 +49,7 @@ export type FamilyBudgetResponse = {
     familyId: number | null;
 };
 
-export type FamilyFixedExpenseResponse = {
-    id: number;
-    description: string;
-    amount: number;
-    familyId: number;
-    createdBy: number;
-};
-
-export type FamilyFixedIncomeResponse = {
+export type FamilyFixedOperationResponse = {
     id: number;
     description: string;
     amount: number;
