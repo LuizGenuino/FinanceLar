@@ -16,10 +16,8 @@ import {
 } from "@/components/ui/select";
 
 import type { TransactionType } from "@/lib/types";
-import {
-  useGetFamilyByIdQuery,
-  useRegisterTransactionMutation,
-} from "@/store/family";
+import { useGetFamilyByIdQuery } from "@/store/family";
+import { usePostTransactionMutation } from "@/store/transaction";
 
 // Validation
 const formSchema = z.object({
@@ -63,7 +61,7 @@ const RegisterTransaction = ({ familyId }: { familyId: number }) => {
     { id: familyId },
     { skip: !familyId },
   );
-  const [registerTransaction, { isLoading }] = useRegisterTransactionMutation();
+  const [registerTransaction, { isLoading }] = usePostTransactionMutation();
 
   const {
     control,
@@ -106,7 +104,7 @@ const RegisterTransaction = ({ familyId }: { familyId: number }) => {
             <Select value={field.value} onValueChange={field.onChange}>
               <SelectTrigger
                 id="type"
-                className="w-[180px]"
+                className="w-45"
                 aria-invalid={!!errors.type}
               >
                 <SelectValue placeholder="Selecione" />

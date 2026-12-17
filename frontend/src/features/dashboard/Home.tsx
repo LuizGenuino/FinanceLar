@@ -1,6 +1,7 @@
 import { FieldSeparator } from "@/components/ui/field";
 import { useAppSelector } from "@/hooks/useRedux";
 import ResumeFamilyHome from "./components/ResumeFamilyHome";
+import NoFamily from "./components/NoFamily";
 
 const Home = () => {
   const { user } = useAppSelector((state) => state.user);
@@ -16,7 +17,7 @@ const Home = () => {
         </p>
         <FieldSeparator />
       </section>
-      {user.familyId ? <ResumeFamilyHome /> : <p>nao tem familia</p>}
+      {user.familyId ? <ResumeFamilyHome /> : <NoFamily />}
     </div>
   );
 };

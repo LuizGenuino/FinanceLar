@@ -3,8 +3,10 @@ import { baseApi } from './api'
 import { rtkQueryFeedbackMiddleware } from './middlewares/rtkQueryErrorLogger'
 import user from './user'
 import family from './family'
+import transaction from './transaction'
+import budget from './budget'
 
-const reducer = combineReducers({ api: baseApi.reducer, user, family })
+const reducer = combineReducers({ api: baseApi.reducer, user, family, transaction, budget })
 
 export const store = configureStore({
     reducer,

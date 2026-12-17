@@ -4,7 +4,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email": "user@example.com",
+    "email": "users@example.com",
     "password": "password123"
 }
 
@@ -26,7 +26,7 @@ Content-Type: application/json
 GET http://localhost:3000/family
 Authorization: Bearer {{jwt}}
 ###
-GET http://localhost:3000/family/8
+GET http://localhost:3000/family/11
 Authorization: Bearer {{jwt}}
 ###
 PATCH  http://localhost:3000/family/1

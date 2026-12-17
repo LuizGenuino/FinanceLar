@@ -28,8 +28,8 @@ export type FamilyResponse = {
     inviteCode: string;
     users: FamilyUserResponse[];
     budget: FamilyBudgetResponse | null;
-    fixedExpenses: FamilyFixedExpenseResponse[];
-    fixedIncomes: FamilyFixedIncomeResponse[];
+    fixedExpenses: FamilyFixedOperationResponse[];
+    fixedIncomes: FamilyFixedOperationResponse[];
     transactions: FamilyTransactionResponse[];
 };
 
@@ -43,36 +43,28 @@ export type FamilyUserResponse = {
 };
 
 export type FamilyBudgetResponse = {
-    id: number;
-    variableLimit: number;
-    fixedLimit: number;
-    familyId: number;
+    id: number | null;
+    variableLimit: number | null;
+    fixedLimit: number | null;
+    familyId: number | null;
 };
 
-export type FamilyFixedExpenseResponse = {
-    id: number;
+export type FamilyFixedOperationResponse = {
+    id: number | null;
     description: string;
-    amount: number;
-    familyId: number;
-    createdBy: number;
-};
-
-export type FamilyFixedIncomeResponse = {
-    id: number;
-    description: string;
-    amount: number;
-    familyId: number;
-    createdBy: number;
+    amount: number | null;
+    familyId: number | null;
+    createdBy: number | null;
 };
 
 export type FamilyTransactionResponse = {
-    id: number;
+    id: number | null;
     description: string;
     amount: number;
     type: TransactionType
     date: string;
-    userId: number
-    familyId: number;
+    userId: number | null
+    familyId: number | null;
 };
 
 export type RegisterTransactionForm = {

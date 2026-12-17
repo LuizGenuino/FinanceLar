@@ -1,4 +1,4 @@
-import type { AuthResponse } from "@/lib/types";
+import type { AuthResponse, AuthUserResponse } from "@/lib/types";
 import { createSlice } from "@reduxjs/toolkit";
 import { baseApi } from "./api";
 import { redirect } from "react-router";
@@ -51,6 +51,10 @@ const slice = createSlice({
             }
             window.localStorage.removeItem('FianceLar@access_token')
             window.localStorage.removeItem('FianceLar@user')
+        },
+        updatedUserLocal: (state, { payload }: { payload: { key: keyof AuthUserResponse, value: AuthUserResponse[keyof AuthUserResponse] } }) => {
+            Object.assign(state.user, { [payload.key]: payload.value })
+            window.localStorage.setItem('FianceLar@user', JSON.stringify(state.user))
         }
     },
     extraReducers(builder) {
@@ -66,7 +70,7 @@ const slice = createSlice({
     },
 })
 
-export const { logout } = slice.actions
+export const { logout, updatedUserLocal } = slice.actions
 export default slice.reducer
 
 export const authApi = baseApi.injectEndpoints({
