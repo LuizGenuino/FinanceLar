@@ -4,12 +4,12 @@ import FormFixedAttributes, {
 import { useAppSelector } from "@/hooks/useRedux";
 import { useGetFamilyByIdQuery } from "@/store/family";
 import {
-  useDeleteFixedExpenseByIdMutation,
-  usePatchFixedExpenseMutation,
-  usePostFixedExpenseMutation,
-} from "@/store/fixedExpense";
+  useDeleteFixedIncomeByIdMutation,
+  usePatchFixedIncomeMutation,
+  usePostFixedIncomeMutation,
+} from "@/store/fixedIncome";
 
-const FixedExpense = () => {
+const FixedIncome = () => {
   const { user, family } = useAppSelector((state) => ({
     user: state.user.user,
     family: state.family,
@@ -20,11 +20,11 @@ const FixedExpense = () => {
     { skip: !family.id },
   );
 
-  const [create] = usePostFixedExpenseMutation();
-  const [update] = usePatchFixedExpenseMutation();
-  const [deleteById] = useDeleteFixedExpenseByIdMutation();
+  const [create] = usePostFixedIncomeMutation();
+  const [update] = usePatchFixedIncomeMutation();
+  const [deleteById] = useDeleteFixedIncomeByIdMutation();
 
-  const createNewExpense = async (data: FormOperationValue) => {
+  const createNewIncome = async (data: FormOperationValue) => {
     await create({
       description: data.description,
       amount: data.amount,
@@ -32,7 +32,7 @@ const FixedExpense = () => {
 
     refetchFamily();
   };
-  const updateExpense = async (id: number, data: FormOperationValue) => {
+  const updateIncome = async (id: number, data: FormOperationValue) => {
     await update({
       id,
       data: {
@@ -43,7 +43,7 @@ const FixedExpense = () => {
 
     refetchFamily();
   };
-  const deleteExpense = async (id: number) => {
+  const deleteIncome = async (id: number) => {
     await deleteById({ id }).unwrap();
 
     refetchFamily();
@@ -60,15 +60,15 @@ const FixedExpense = () => {
         canEdit={true}
         currentUserId={user.id!}
         isAdmin={user.role === "ADMIN"}
-        operation={family.fixedExpenses}
+        operation={family.fixedIncomes}
         familyMembers={family.users}
-        type="expense"
-        onCreate={createNewExpense}
-        onUpdate={updateExpense}
-        onDelete={deleteExpense}
+        type="income"
+        onCreate={createNewIncome}
+        onUpdate={updateIncome}
+        onDelete={deleteIncome}
       />
     </div>
   );
 };
 
-export default FixedExpense;
+export default FixedIncome;
