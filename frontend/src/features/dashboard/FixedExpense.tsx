@@ -1,12 +1,53 @@
-import React from "react";
-import FormFixedAttributes from "./components/FormFixedAttributes";
+import FormFixedAttributes, {
+  type FormOperationValue,
+} from "./components/FormFixedAttributes";
 import { useAppSelector } from "@/hooks/useRedux";
+import { useGetFamilyByIdQuery } from "@/store/family";
+import {
+  useDeleteFixedExpenseByIdMutation,
+  usePatchFixedExpenseMutation,
+  usePostFixedExpenseMutation,
+} from "@/store/fixedExpense";
 
 const FixedExpense = () => {
   const { user, family } = useAppSelector((state) => ({
     user: state.user.user,
     family: state.family,
   }));
+
+  const { refetch: refetchFamily } = useGetFamilyByIdQuery(
+    { id: family.id },
+    { skip: !family.id },
+  );
+
+  const [create] = usePostFixedExpenseMutation();
+  const [update] = usePatchFixedExpenseMutation();
+  const [deleteById] = useDeleteFixedExpenseByIdMutation();
+
+  const createNewExpense = async (data: FormOperationValue) => {
+    await create({
+      description: data.description,
+      amount: data.amount,
+    }).unwrap();
+
+    refetchFamily();
+  };
+  const updateExpense = async (id: number, data: FormOperationValue) => {
+    await update({
+      id,
+      data: {
+        description: data.description,
+        amount: data.amount,
+      },
+    }).unwrap();
+
+    refetchFamily();
+  };
+  const deleteExpense = async (id: number) => {
+    await deleteById({ id }).unwrap();
+
+    refetchFamily();
+  };
 
   return (
     <div className="mx-auto w-full space-y-6 p-4">
@@ -22,9 +63,9 @@ const FixedExpense = () => {
         operation={family.fixedExpenses}
         familyMembers={family.users}
         type="expense"
-        onCreate={async (data) => {}}
-        onUpdate={async (id, data) => {}}
-        onDelete={async (id) => {}}
+        onCreate={createNewExpense}
+        onUpdate={updateExpense}
+        onDelete={deleteExpense}
       />
     </div>
   );

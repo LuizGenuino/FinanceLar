@@ -50,11 +50,11 @@ export type FamilyBudgetResponse = {
 };
 
 export type FamilyFixedOperationResponse = {
-    id: number;
+    id: number | null;
     description: string;
-    amount: number;
-    familyId: number;
-    createdBy: number;
+    amount: number | null;
+    familyId: number | null;
+    createdBy: number | null;
 };
 
 export type FamilyTransactionResponse = {

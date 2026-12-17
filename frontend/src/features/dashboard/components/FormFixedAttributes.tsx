@@ -27,7 +27,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import z from "zod";
 
-export type FixedOperationFormValue = {
+export type FixedOperationFormOperationValue = {
   description: string;
   amount: number;
 };
@@ -39,8 +39,11 @@ type FixedOperationsProps = {
   isAdmin: boolean;
   currentUserId: number;
   familyMembers: FamilyUserResponse[];
-  onCreate: (data: FixedOperationFormValue) => Promise<void>;
-  onUpdate: (id: number, data: FixedOperationFormValue) => Promise<void>;
+  onCreate: (data: FixedOperationFormOperationValue) => Promise<void>;
+  onUpdate: (
+    id: number,
+    data: FixedOperationFormOperationValue,
+  ) => Promise<void>;
   onDelete: (id: number) => Promise<void>;
 };
 
@@ -58,9 +61,9 @@ const formSchema = z.object({
     .positive("O valor deve ser maior que zero."),
 });
 
-type FormValue = z.infer<typeof formSchema>;
+export type FormOperationValue = z.infer<typeof formSchema>;
 
-const defaultValues: FormValue = {
+const defaultValues: FormOperationValue = {
   description: "",
   amount: 0,
 };
@@ -87,7 +90,7 @@ const FormFixedAttributes = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValue>({
+  } = useForm<FormOperationValue>({
     resolver: zodResolver(formSchema),
     defaultValues,
   });
@@ -121,14 +124,27 @@ const FormFixedAttributes = ({
     reset(defaultValues);
   };
 
-  const handleFormSubmit: SubmitHandler<FormValue> = async (data) => {
+  const handleFormSubmit: SubmitHandler<FormOperationValue> = async (data) => {
     if (!canEdit || isSubmitting) return;
 
     setIsSubmitting(true);
 
     try {
       if (editingOperation) {
-        if (!canManageOperation(editingOperation)) return;
+        if (!canManageOperation(editingOperation) || !editingOperation.id)
+          return;
+
+        const formUpdate = {
+          ...(data.description.trim() !==
+            editingOperation.description.trim() && {
+            description: data.description,
+          }),
+          ...(data.amount !== editingOperation.amount && {
+            amount: data.amount,
+          }),
+        };
+
+        if (Object.keys(formUpdate).length < 1) return;
 
         await onUpdate(editingOperation.id, data);
         setEditingOperation(null);
@@ -154,7 +170,7 @@ const FormFixedAttributes = ({
     setDeletingId(operation.id);
 
     try {
-      await onDelete(operation.id);
+      await onDelete(operation.id!);
 
       if (editingOperation?.id === operation.id) {
         setEditingOperation(null);
