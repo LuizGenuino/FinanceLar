@@ -53,7 +53,7 @@ const FixedIncome = () => {
     <div className="mx-auto w-full space-y-6 p-4">
       <div className="space-y-4 mb-6">
         <h1 className="text-4xl font-bold tracking-tight text-primary">
-          Gerenciar Despesas Fixas
+          Gerenciar Ganhos
         </h1>
       </div>
       <FormFixedAttributes

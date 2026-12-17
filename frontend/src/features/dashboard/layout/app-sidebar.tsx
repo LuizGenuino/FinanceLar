@@ -45,7 +45,7 @@ const data = {
     },
     {
       name: "Rendas",
-      url: "/fixeld-income",
+      url: "/fixed-income",
       icon: <IconCashBanknote />,
     },
     {

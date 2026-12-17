@@ -8,6 +8,7 @@ import ProtectedRoute from "./helpers/ProtectedRoute";
 import NotFoundPage from "./helpers/NotFoundPage";
 import Family from "@/features/dashboard/Family";
 import FixedExpense from "@/features/dashboard/FixedExpense";
+import FixedIncome from "@/features/dashboard/FixedIncome";
 
 const RouterConfig = () => {
   return (
@@ -18,6 +19,7 @@ const RouterConfig = () => {
           <Route path="home" element={<Home />} />
           <Route path="family" element={<Family />} />
           <Route path="fixed-expense" element={<FixedExpense />} />
+          <Route path="fixed-income" element={<FixedIncome />} />
         </Route>
       </Route>
       <Route path="login" element={<AuthLayout />}>
