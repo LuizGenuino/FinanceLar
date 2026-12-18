@@ -17,20 +17,23 @@ model Family {
     users         User[]
     fixedExpenses fixedExpense[]
     fixedIncomes  fixedIncome[]
+    invites       Invite[]
 }
 
 model User {
-    id            Int            @id @default(autoincrement())
-    email         String         @unique
-    password      String
-    name          String         @db.VarChar(255)
-    active        Boolean        @default(true)
-    role          Role           @default(USER)
-    familyId      Int?
-    transactions  Transaction[]
-    family        Family?        @relation(fields: [familyId], references: [id])
-    fixedExpenses fixedExpense[]
-    fixedIncomes  fixedIncome[]
+    id              Int            @id @default(autoincrement())
+    email           String         @unique
+    password        String
+    name            String         @db.VarChar(255)
+    active          Boolean        @default(true)
+    role            Role           @default(USER)
+    familyId        Int?
+    transactions    Transaction[]
+    family          Family?        @relation(fields: [familyId], references: [id])
+    fixedExpenses   fixedExpense[]
+    fixedIncomes    fixedIncome[]
+    sentInvites     Invite[]       @relation("InviteInviter")
+    receivedInvites Invite[]       @relation("InviteGuest")
 }
 
 model Budget {
@@ -73,6 +76,20 @@ model Transaction {
     user        User            @relation(fields: [userId], references: [id])
 }
 
+model Invite {
+    id         Int              @id @default(autoincrement())
+    Inviter    Int?
+    guest      Int
+    familyId   Int
+    family     Family           @relation(fields: [familyId], references: [id])
+    inviterUser User?            @relation("InviteInviter", fields: [Inviter], references: [id])
+    guestUser  User             @relation("InviteGuest", fields: [guest], references: [id])
+    status     StatusInviteType
+    active     Boolean
+    created_at DateTime         @default(now())
+    updated_at DateTime         @default(now())
+}
+
 enum Role {
     SUDO
     ADMIN
@@ -84,4 +101,11 @@ enum Role {
 enum TransactionType {
     INCOME
     EXPENSE
+}
+
+enum StatusInviteType {
+    PENDING
+    ACCEPTED
+    REFUSED
+    CANCELLED
 }
