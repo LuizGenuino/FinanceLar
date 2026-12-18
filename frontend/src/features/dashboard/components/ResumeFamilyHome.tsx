@@ -38,6 +38,7 @@ import RegisterTransaction from "./RegisterTransaction";
 import FamilyMembers from "./FamilyMembers";
 import { Badge } from "@/components/ui/badge";
 import { AnimatedList } from "@/components/ui/animated-list";
+import ViewExpenses from "./ViewExpenses";
 
 const formatAmount = (amount: number | string | null | undefined) => {
   const value = Number(amount ?? 0);
@@ -114,10 +115,6 @@ const ResumeFamilyHome = () => {
     }
   };
 
-  const getProgress = (value: number) => Math.min(Math.max(value, 0), 100);
-
-  const recentTransactions = transactions.slice(0, 5);
-
   const currentMonth = new Intl.DateTimeFormat("pt-BR", {
     month: "long",
     year: "numeric",
@@ -125,7 +122,7 @@ const ResumeFamilyHome = () => {
 
   return (
     <section className="grid grid-cols-1 gap-6 p-4 lg:grid-cols-3">
-      <section className="relative min-w-0 overflow-hidden lg:col-span-2">
+      <section className="relative min-w-0 p-2 overflow-hidden lg:col-span-2">
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <h1 className="mr-2 text-3xl font-bold text-primary">
             {family.name}
@@ -166,7 +163,7 @@ const ResumeFamilyHome = () => {
               <RegisterTransaction familyId={family.id} />
             </div>
 
-            <div className="y-4 md:hidden">
+            <div className="my-4 md:hidden">
               <Sheet>
                 <SheetTrigger
                   render={
@@ -235,48 +232,20 @@ const ResumeFamilyHome = () => {
             </p>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex justify-between gap-2 text-sm">
-              <span>Despesas fixas</span>
-              <span className="font-medium">
-                {new Intl.NumberFormat("pt-BR", {
-                  style: "currency",
-                  currency: "BRL",
-                }).format(financialSummary.totalFixedExpenses)}
-                {" / "}
-                {new Intl.NumberFormat("pt-BR", {
-                  style: "currency",
-                  currency: "BRL",
-                }).format(formatAmount(family.budget?.fixedLimit))}
-              </span>
-            </div>
-
-            <div className="h-2 overflow-hidden rounded-full bg-muted">
-              <div
-                className={`h-full rounded-full transition-all ${
-                  financialSummary.fixedBudgetUsage > 100
-                    ? "bg-destructive"
-                    : "bg-primary"
-                }`}
-                style={{
-                  width: `${getProgress(financialSummary.fixedBudgetUsage)}%`,
-                }}
-              />
-            </div>
-
-            <p className="text-xs text-muted-foreground">
-              {financialSummary.fixedBudgetUsage.toFixed(0)}% do limite de
-              despesas fixas utilizado.
-            </p>
-          </div>
+          <ViewExpenses
+            totalUsed={financialSummary.totalFixedExpenses}
+            percentageUsed={financialSummary.fixedBudgetUsage}
+            limit={formatAmount(family.budget?.fixedLimit)}
+            title="Despesas fixas"
+          />
         </div>
-        <div className="m-2 mt-6">
+        <div className="mt-6">
           <FamilyMembers users={family.users ?? []} />
         </div>
       </section>
 
-      <section className="min-w-0">
-        <div className="flex h-fit flex-col overflow-hidden rounded-xl border p-4">
+      <section className="min-w-0 sm:col-span-1 relative">
+        <div className="flex  flex-col  sm:absolute sm:inset-0  rounded-xl border p-4">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="font-semibold">Atividade recente</h2>
@@ -288,13 +257,13 @@ const ResumeFamilyHome = () => {
             <Badge variant="secondary">{transactions.length}</Badge>
           </div>
 
-          {recentTransactions.length > 0 ? (
-            <div className="space-y-2">
-                <AnimatedList>
-              {recentTransactions.map((item) => (
+          {transactions.length > 0 ? (
+            <div className="space-y-2 overflow-y-auto">
+              <AnimatedList>
+                {transactions.map((item) => (
                   <Transactions {...item} key={item.id} />
                 ))}
-                </AnimatedList>
+              </AnimatedList>
             </div>
           ) : (
             <div className="flex min-h-40 flex-col items-center justify-center text-center">

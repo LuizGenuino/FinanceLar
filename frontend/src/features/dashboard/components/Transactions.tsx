@@ -14,7 +14,7 @@ const Transactions = ({
 
   return (
     <figure
-      className={`relative flex items-center mx-auto min-h-fit w-full max-w-[600px] cursor-pointer overflow-hidden rounded-2xl p-4 ${type === "EXPENSE" ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}`}
+      className={`relative flex items-center my-1 mx-auto min-h-fit w-full max-w-[600px] cursor-pointer overflow-hidden rounded-2xl p-4 ${type === "EXPENSE" ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}`}
     >
       <span className="text-lg mr-4">
         {type === "EXPENSE" ? <IconCashDown /> : <IconCashUp />}

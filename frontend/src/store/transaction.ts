@@ -51,7 +51,7 @@ export const transactionApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         postTransaction: builder.mutation<FamilyTransactionResponse, RegisterTransactionForm>({
             query: (payload) => ({
-                url: 'family',
+                url: 'transaction',
                 method: 'POST',
                 body: payload
             }),

@@ -30,7 +30,7 @@ const FamilyMembers = ({
   const activeUsers = users.filter((user) => user.active).length;
 
   return (
-    <Card>
+    <Card className="w-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="flex items-center gap-2">
           <IconUsers className="size-5 text-muted-foreground" />
