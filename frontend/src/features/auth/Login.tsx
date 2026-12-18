@@ -20,12 +20,15 @@ const formSchema = z.object({
   email: z.email("Deve ser um E-mail valido").max(60),
   password: z
     .string()
+    .trim()
     .max(20, "A senha é Invalida")
     .min(6, "Deve conter no minimo 6 caracteres"),
 });
 
+  type FormValues = z.infer<typeof formSchema>;
+
 const Login = () => {
-    const navigate = useNavigate()
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -45,12 +48,10 @@ const Login = () => {
       email: data.email,
       password: data.password,
     }).unwrap();
-    if(response.access_token && response.user) {
-        navigate('/home')
+    if (response.access_token && response.user) {
+      navigate("/home");
     }
   };
-
-  type FormValues = z.infer<typeof formSchema>;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
