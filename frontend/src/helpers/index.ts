@@ -9,8 +9,8 @@ export const currencyFormat = (value: number | string) => {
 type DateType = 'datetimefull' | 'datetime' | 'date' | 'time' | 'timefull'
 type DateConfig = 'numeric' | 'short' | 'long'
 
-export const dateFormat = (value: string, type: DateType = 'date', config: DateConfig = 'numeric') => {
-    const date = new Date(value)
+export const dateFormat = (value: string | null, type: DateType = 'date', config: DateConfig = 'numeric') => {
+    const date = value ? new Date(value) : new Date()
 
     const options: Intl.DateTimeFormatOptions = {
         year: type !== 'time' ? config === 'short' ? "2-digit" : 'numeric' : undefined,
