@@ -9,14 +9,23 @@ import { InviteService } from './invite.service.js';
 export class InviteController {
     constructor(private readonly inviteService: InviteService) { }
 
-    @Post()
+    @Post('code')
     inviteByCode(@Body() inviteByCode: InviteByCodeDto, @Req() req: Request) {
         return this.inviteService.inviteByCode({ ...inviteByCode, guest: req.user! });
     }
 
-    @Post()
+    @Post('email')
     inviteByEmail(@Body() inviteByEmail: InviteByEmailDto, @Req() req: Request) {
         return this.inviteService.inviteByEmail({ ...inviteByEmail, inviter: req.user! });
     }
 
+    @Post('accept/:id')
+    accept(@Param('id') id: string, @Req() req: Request) {
+        return this.inviteService.accept(+id, req.user!);
+    }
+
+    @Get()
+    findAll() {
+        return this.inviteService.findAll();
+    }
 }

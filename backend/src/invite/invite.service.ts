@@ -3,6 +3,7 @@ import { InviteByCodeDto, InviteByEmailDto } from './dto/create-invite.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CaslAbilityService } from '../casl/casl-ability/casl-ability.service.js';
 import { User } from '../generated/prisma/client.js';
+import { accessibleBy } from '@casl/prisma';
 
 
 @Injectable()
@@ -36,7 +37,7 @@ export class InviteService {
                         throw new NotFoundException('Family not found')
                     }
 
-                    const response = await tx.invite.create({
+                    await tx.invite.create({
                         data: {
                             guest: inviteByCode.guest.id,
                             familyId: family.id,
@@ -56,7 +57,6 @@ export class InviteService {
 
                     return {
                         message: 'Request sent successfully.',
-                        data: response
                     }
                 }
             )
@@ -97,23 +97,16 @@ export class InviteService {
                         throw new ConflictException('User has a family')
                     }
 
-                    if (!inviteByEmail.inviter.familyId || inviteByEmail.inviter.role !== 'ADMIN') {
-                        throw new ForbiddenException(
-                            'Anauthorized'
-                        )
-                    }
-
-                    const response = await tx.invite.create({
+                    await tx.invite.create({
                         data: {
-                            familyId: inviteByEmail.inviter.familyId,
+                            familyId: inviteByEmail.inviter.familyId!,
                             guest: user.id,
                             inviter: inviteByEmail.inviter.id,
                         }
                     })
 
                     return {
-                        message: 'Invitation sent successfully..',
-                        data: response
+                        message: 'Invitation sent successfully.'
                     }
 
                 }
@@ -123,9 +116,89 @@ export class InviteService {
         }
     }
 
-    //   findAll() {
-    //     return `This action returns all invite`;
-    //   }
+    async accept(id: number, user: User) {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('read', 'Invite')) {
+            throw new ForbiddenException(
+                'Anauthorized'
+            )
+        }
+
+        try {
+            return this.prismaService.$transaction(
+                async (tx) => {
+                    const invite = await tx.invite.findUnique({
+                        where: {
+                            id,
+                            AND: [accessibleBy(ability, 'read').ofType('Invite')],
+                        }
+                    })
+
+                    if (!invite || invite.status !== 'PENDING') {
+                        throw new NotFoundException('Invite not found')
+                    }
+
+                    // user aceitando convite
+                    if (invite.inviter && user.id === invite.guest) {
+                        if (user.familyId)
+                            throw new ConflictException('User has a family')
+                    }
+                    // admin aceitando solicitação
+                    else if (!user.familyId || user.role !== 'ADMIN' || user.familyId !== invite.familyId) {
+                        throw new ForbiddenException(
+                            'Anauthorized'
+                        )
+                    }
+
+                    await tx.user.update({
+                        where: {
+                            id: invite.guest
+                        },
+                        data: {
+                            familyId: invite.familyId,
+                            role: 'MEMBER'
+                        }
+                    })
+
+                    await tx.invite.update({
+                        where: {
+                            id
+                        },
+                        data: {
+                            active: false,
+                            status: 'ACCEPTED'
+                        }
+                    })
+
+                    return {
+                        message: 'Invitation successfully accepted.'
+                    }
+
+                }
+            )
+        } catch (error) {
+            throw error
+        }
+    }
+
+    findAll() {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('create', 'Invite')) {
+            throw new ForbiddenException(
+                'Anauthorized'
+            )
+        }
+
+        return this.prismaService.invite.findMany({
+            where: {
+                active: true,
+                status: 'PENDING',
+                AND: [accessibleBy(ability, 'read').ofType('Invite')],
+            },
+        })
+    }
 
     //   findOne(id: number) {
     //     return `This action returns a #${id} invite`;
