@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { AnimatedList } from "@/components/ui/animated-list";
 import { Button } from "@/components/ui/button";
 import {
   Item,
@@ -18,7 +17,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Marquee } from "@/components/ui/marquee";
 
 import { useAppSelector } from "@/hooks/useRedux";
 import type { TransactionType } from "@/lib/types";
@@ -26,9 +24,7 @@ import type { TransactionType } from "@/lib/types";
 import {
   IconCash,
   IconCashBanknoteDown,
-  IconCashBanknoteOff,
   IconCashBanknoteUp,
-  IconCashBanknoteX,
   IconCashOff,
   IconCheck,
   IconCopy,
@@ -37,9 +33,12 @@ import {
 import { toast } from "sonner";
 
 import Transactions from "./Transactions";
-import ReviewCard, { type KPICardAnimationType } from "./KPICardAnimation";
+import ReviewCard from "./KPICardAnimation";
 import RegisterTransaction from "./RegisterTransaction";
 import FamilyMembers from "./FamilyMembers";
+import { Badge } from "@/components/ui/badge";
+import { AnimatedList } from "@/components/ui/animated-list";
+import ViewExpenses from "./ViewExpenses";
 
 const formatAmount = (amount: number | string | null | undefined) => {
   const value = Number(amount ?? 0);
@@ -92,54 +91,14 @@ const ResumeFamilyHome = () => {
       transactionTotals,
       totalFixedExpenses,
       totalFixedIncomes,
+      balance: transactionTotals.INCOME - transactionTotals.EXPENSE,
+      fixedBudgetUsage:
+        formatAmount(family.budget?.fixedLimit) > 0
+          ? (totalFixedExpenses / formatAmount(family.budget?.fixedLimit)) * 100
+          : 0,
     };
-  }, [transactions, fixedExpenses, fixedIncomes]);
+  }, [transactions, fixedExpenses, fixedIncomes, family.budget]);
 
-  // Budget indicators
-  const limits: KPICardAnimationType[] = [
-    {
-      title: "Total de Receitas Fixas",
-      value: financialSummary.totalFixedIncomes,
-      icon: IconCash,
-      color: "blue",
-    },
-    {
-      title: "Limite de Despesas Fixas",
-      value: formatAmount(family.budget?.fixedLimit),
-      icon: IconCashBanknoteOff,
-      color: "orange",
-    },
-    {
-      title: "Limite de Despesas Variáveis",
-      value: formatAmount(family.budget?.variableLimit),
-      icon: IconCashOff,
-      color: "pink",
-    },
-  ];
-
-  // Financial totals
-  const totals: KPICardAnimationType[] = [
-    {
-      title: "Total de Despesas Fixas",
-      value: financialSummary.totalFixedExpenses,
-      icon: IconCashBanknoteX,
-      color: "indigo",
-    },
-    {
-      title: "Total de Despesas Atuais",
-      value: financialSummary.transactionTotals.EXPENSE,
-      icon: IconCashBanknoteDown,
-      color: "red",
-    },
-    {
-      title: "Total de Receitas Atuais",
-      value: financialSummary.transactionTotals.INCOME,
-      icon: IconCashBanknoteUp,
-      color: "green",
-    },
-  ];
-
-  // Copy invitation code
   const copyFamilyCode = async () => {
     if (!family.inviteCode) {
       toast.error("Código de convite indisponível.");
@@ -156,9 +115,14 @@ const ResumeFamilyHome = () => {
     }
   };
 
+  const currentMonth = new Intl.DateTimeFormat("pt-BR", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+
   return (
     <section className="grid grid-cols-1 gap-6 p-4 lg:grid-cols-3">
-      <section className="relative min-w-0 overflow-hidden lg:col-span-2">
+      <section className="relative min-w-0 p-2 overflow-hidden lg:col-span-2">
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <h1 className="mr-2 text-3xl font-bold text-primary">
             {family.name}
@@ -199,7 +163,7 @@ const ResumeFamilyHome = () => {
               <RegisterTransaction familyId={family.id} />
             </div>
 
-            <div className="y-4 md:hidden">
+            <div className="my-4 md:hidden">
               <Sheet>
                 <SheetTrigger
                   render={
@@ -229,41 +193,89 @@ const ResumeFamilyHome = () => {
           </>
         )}
 
-        <div className="mt-6 flex flex-col gap-3">
-          <Marquee pauseOnHover>
-            {limits.map((item) => (
-              <ReviewCard key={item.title} {...item} />
-            ))}
-          </Marquee>
+        <div className="my-6 space-y-4">
+          <div>
+            <h2 className="text-lg font-semibold">Resumo financeiro</h2>
+            <p className="text-sm text-muted-foreground capitalize">
+              {currentMonth}
+            </p>
+          </div>
 
-          <Marquee pauseOnHover>
-            {totals.map((item) => (
-              <ReviewCard key={item.title} {...item} />
-            ))}
-          </Marquee>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <ReviewCard
+              title="Receitas"
+              value={financialSummary.transactionTotals.INCOME}
+              icon={IconCashBanknoteUp}
+              color="green"
+            />
+
+            <ReviewCard
+              title="Despesas"
+              value={financialSummary.transactionTotals.EXPENSE}
+              icon={IconCashBanknoteDown}
+              color="red"
+            />
+
+            <ReviewCard
+              title="Saldo do mês"
+              value={financialSummary.balance}
+              icon={IconCash}
+              color={financialSummary.balance >= 0 ? "blue" : "red"}
+            />
+          </div>
         </div>
-        <div className="m-2 mt-6">
+        <div className="rounded-xl border p-4 space-y-4">
+          <div>
+            <h2 className="font-semibold">Orçamento familiar</h2>
+            <p className="text-sm text-muted-foreground">
+              Acompanhe os limites definidos pela família.
+            </p>
+          </div>
+
+          <ViewExpenses
+            totalUsed={financialSummary.totalFixedExpenses}
+            percentageUsed={financialSummary.fixedBudgetUsage}
+            limit={formatAmount(family.budget?.fixedLimit)}
+            title="Despesas fixas"
+          />
+        </div>
+        <div className="mt-6">
           <FamilyMembers users={family.users ?? []} />
         </div>
       </section>
 
-      <section className="min-w-0">
-        <div className="flex h-[70vh] flex-col overflow-hidden">
-          <h2 className="mb-3 text-center font-extrabold">Transações do Mês</h2>
+      <section className="min-w-0 sm:col-span-1 relative">
+        <div className="flex  flex-col  sm:absolute sm:inset-0  rounded-xl border p-4">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 className="font-semibold">Atividade recente</h2>
+              <p className="text-xs text-muted-foreground">
+                Últimas movimentações
+              </p>
+            </div>
 
-          <div className="relative flex w-full flex-1 flex-col overflow-y-auto p-2">
-            {transactions.length > 0 ? (
+            <Badge variant="secondary">{transactions.length}</Badge>
+          </div>
+
+          {transactions.length > 0 ? (
+            <div className="space-y-2 overflow-y-auto">
               <AnimatedList>
                 {transactions.map((item) => (
                   <Transactions {...item} key={item.id} />
                 ))}
               </AnimatedList>
-            ) : (
-              <div className="flex flex-1 items-center justify-center text-center text-sm text-muted-foreground">
-                Nenhuma transação registrada neste mês.
-              </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="flex min-h-40 flex-col items-center justify-center text-center">
+              <IconCashOff className="mb-2 size-8 text-muted-foreground" />
+
+              <p className="text-sm font-medium">Nenhuma movimentação</p>
+
+              <p className="text-xs text-muted-foreground">
+                As transações registradas aparecerão aqui.
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </section>
