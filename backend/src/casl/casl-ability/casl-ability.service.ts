@@ -58,12 +58,14 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
         can('manage', 'fixedExpense', { familyId: user.familyId, createdBy: user.id })
 
         can('manage', 'fixedIncome', { familyId: user.familyId, createdBy: user.id })
+
+        can('read', 'Invite', { guest: user.id })
     },
     INVITED: (user, { can }) => {
         can('manage', 'User', { id: user.id })
         can('create', 'Family')
         can('create', 'Invite')
-        can('read', 'Invite', { guestUser: user.id })
+        can('read', 'Invite', { guest: user.id })
 
 
     },
@@ -71,7 +73,7 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
         can('manage', 'User', { id: user.id })
         can('create', 'Family')
         can('create', 'Invite')
-        can('read', 'Invite', { guestUser: user.id })
+        can('read', 'Invite', { guest: user.id })
     }
 };
 

@@ -23,7 +23,7 @@ export class InviteService {
         if (inviteByCode.guest.familyId) {
             throw new ConflictException('User has a family')
         }
-
+        
         try {
             return await this.prismaService.$transaction(
                 async (tx) => {
@@ -104,6 +104,17 @@ export class InviteService {
                             inviter: inviteByEmail.inviter.id,
                         }
                     })
+
+
+                    await tx.user.update({
+                        data: {
+                            role: 'INVITED'
+                        },
+                        where: {
+                            id: user.id
+                        }
+                    })
+
 
                     return {
                         message: 'Invitation sent successfully.'
@@ -198,7 +209,7 @@ export class InviteService {
     findAll() {
         const ability = this.abilityService.ability
 
-        if (!ability.can('create', 'Invite')) {
+        if (!ability.can('read', 'Invite')) {
             throw new ForbiddenException(
                 'Anauthorized'
             )
