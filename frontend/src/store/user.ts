@@ -51,6 +51,7 @@ const slice = createSlice({
             }
             window.localStorage.removeItem('FianceLar@access_token')
             window.localStorage.removeItem('FianceLar@user')
+            redirect('/login')
         },
         updatedUserLocal: (state, { payload }: { payload: { key: keyof AuthUserResponse, value: AuthUserResponse[keyof AuthUserResponse] } }) => {
             Object.assign(state.user, { [payload.key]: payload.value })
@@ -64,6 +65,10 @@ const slice = createSlice({
                 state.user = payload.user
                 window.localStorage.setItem('FianceLar@access_token', payload.access_token)
                 window.localStorage.setItem('FianceLar@user', JSON.stringify(payload.user))
+            }
+        )
+        builder.addMatcher(
+            authApi.endpoints.register.matchFulfilled, () => {
                 redirect('/login')
             }
         )
@@ -82,9 +87,17 @@ export const authApi = baseApi.injectEndpoints({
                 body: payload
             }),
             invalidatesTags: ["auth"]
+        }),
+        register: builder.mutation<AuthUserResponse, { name: string, email: string, password: string }>({
+            query: (payload) => ({
+                url: 'auth/signup',
+                method: 'POST',
+                body: payload
+            }),
+            invalidatesTags: ["auth"]
         })
     })
 })
 
 
-export const { useLoginMutation } = authApi
+export const { useLoginMutation, useRegisterMutation } = authApi
