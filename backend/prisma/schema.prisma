@@ -18,6 +18,8 @@ model Family {
     fixedExpenses fixedExpense[]
     fixedIncomes  fixedIncome[]
     invites       Invite[]
+    created_at    DateTime       @default(now())
+    updated_at    DateTime       @default(now())
 }
 
 model User {
@@ -34,34 +36,42 @@ model User {
     fixedIncomes    fixedIncome[]
     sentInvites     Invite[]       @relation("InviteInviter")
     receivedInvites Invite[]       @relation("InviteGuest")
+    created_at      DateTime       @default(now())
+    updated_at      DateTime       @default(now())
 }
 
 model Budget {
-    id            Int    @id @default(autoincrement())
+    id            Int      @id @default(autoincrement())
     variableLimit Float
     fixedLimit    Float
-    familyId      Int    @unique
-    family        Family @relation(fields: [familyId], references: [id])
+    familyId      Int      @unique
+    family        Family   @relation(fields: [familyId], references: [id])
+    created_at    DateTime @default(now())
+    updated_at    DateTime @default(now())
 }
 
 model fixedExpense {
-    id          Int    @id @default(autoincrement())
-    description String @db.VarChar(255)
+    id          Int      @id @default(autoincrement())
+    description String   @db.VarChar(255)
     amount      Float
     familyId    Int
-    family      Family @relation(fields: [familyId], references: [id])
+    family      Family   @relation(fields: [familyId], references: [id])
     createdBy   Int
-    user        User   @relation(fields: [createdBy], references: [id])
+    user        User     @relation(fields: [createdBy], references: [id])
+    created_at  DateTime @default(now())
+    updated_at  DateTime @default(now())
 }
 
 model fixedIncome {
-    id          Int    @id @default(autoincrement())
-    description String @db.VarChar(255)
+    id          Int      @id @default(autoincrement())
+    description String   @db.VarChar(255)
     amount      Float
     familyId    Int
-    family      Family @relation(fields: [familyId], references: [id])
+    family      Family   @relation(fields: [familyId], references: [id])
     createdBy   Int
-    user        User   @relation(fields: [createdBy], references: [id])
+    user        User     @relation(fields: [createdBy], references: [id])
+    created_at  DateTime @default(now())
+    updated_at  DateTime @default(now())
 }
 
 model Transaction {
@@ -74,20 +84,22 @@ model Transaction {
     familyId    Int
     family      Family          @relation(fields: [familyId], references: [id])
     user        User            @relation(fields: [userId], references: [id])
+    created_at  DateTime        @default(now())
+    updated_at  DateTime        @default(now())
 }
 
 model Invite {
-    id         Int              @id @default(autoincrement())
-    Inviter    Int?
-    guest      Int
-    familyId   Int
-    family     Family           @relation(fields: [familyId], references: [id])
-    inviterUser User?            @relation("InviteInviter", fields: [Inviter], references: [id])
-    guestUser  User             @relation("InviteGuest", fields: [guest], references: [id])
-    status     StatusInviteType
-    active     Boolean
-    created_at DateTime         @default(now())
-    updated_at DateTime         @default(now())
+    id          Int              @id @default(autoincrement())
+    inviter     Int?
+    guest       Int
+    familyId    Int
+    family      Family           @relation(fields: [familyId], references: [id])
+    inviterUser User?            @relation("InviteInviter", fields: [inviter], references: [id])
+    guestUser   User             @relation("InviteGuest", fields: [guest], references: [id])
+    status      StatusInviteType @default(PENDING)
+    active      Boolean          @default(true)
+    created_at  DateTime         @default(now())
+    updated_at  DateTime         @default(now())
 }
 
 enum Role {

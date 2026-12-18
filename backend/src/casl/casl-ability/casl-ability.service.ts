@@ -1,6 +1,6 @@
 import { Injectable, Scope } from '@nestjs/common';
 import { createPrismaAbility, PrismaQuery, Subjects } from '@casl/prisma';
-import { Budget, Family, fixedExpense, fixedIncome, Transaction, User } from '../../generated/prisma/client.js';
+import { Budget, Family, fixedExpense, fixedIncome, Invite, Transaction, User } from '../../generated/prisma/client.js';
 import { Ability, AbilityBuilder } from '@casl/ability';
 
 export type Permissions = 'manage' | 'create' | 'read' | 'update' | 'delete';
@@ -14,6 +14,7 @@ export type PermissionResource = |
         fixedExpense: fixedExpense;
         fixedIncome: fixedIncome;
         Transaction: Transaction
+        Invite: Invite
     }> | 'all';
 
 export type AppAbility = Ability<
@@ -42,6 +43,8 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
         can('manage', 'fixedExpense', { familyId: user.familyId })
 
         can('manage', 'fixedIncome', { familyId: user.familyId })
+
+        can('manage', 'Invite', { familyId: user.familyId })
     },
     MEMBER: (user, { can }) => {
         can('manage', 'User', { id: user.id })
@@ -59,12 +62,16 @@ const rolePermissionsMap: Record<string, DefinePermissions> = {
     INVITED: (user, { can }) => {
         can('manage', 'User', { id: user.id })
         can('create', 'Family')
+        can('create', 'Invite')
+        can('read', 'Invite', { guestUser: user.id })
 
 
     },
     USER: (user, { can }) => {
         can('manage', 'User', { id: user.id })
         can('create', 'Family')
+        can('create', 'Invite')
+        can('read', 'Invite', { guestUser: user.id })
     }
 };
 
