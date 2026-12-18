@@ -24,6 +24,16 @@ export class InviteController {
         return this.inviteService.accept(+id, req.user!);
     }
 
+    @Post('reject/:id')
+    reject(@Param('id') id: string, @Req() req: Request) {
+        return this.inviteService.reject(+id, req.user!);
+    }
+
+    @Post('cancel/:id')
+    cancel(@Param('id') id: string, @Req() req: Request) {
+        return this.inviteService.cancel(+id, req.user!);
+    }
+
     @Get()
     findAll() {
         return this.inviteService.findAll();

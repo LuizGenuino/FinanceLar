@@ -146,9 +146,7 @@ export class InviteService {
                     }
                     // admin aceitando solicitação
                     else if (!user.familyId || user.role !== 'ADMIN' || user.familyId !== invite.familyId) {
-                        throw new ForbiddenException(
-                            'Anauthorized'
-                        )
+                        throw new NotFoundException('Invite not found')
                     }
 
                     await tx.user.update({
@@ -163,11 +161,26 @@ export class InviteService {
 
                     await tx.invite.update({
                         where: {
-                            id
+                            id,
+                            AND: [accessibleBy(ability, 'read').ofType('Invite')],
                         },
                         data: {
                             active: false,
                             status: 'ACCEPTED'
+                        }
+                    })
+
+                    await tx.invite.updateMany({
+                        where: {
+                            guest: invite.guest,
+                            status: 'PENDING',
+                            NOT: {
+                                id
+                            }
+                        },
+                        data: {
+                            active: false,
+                            status: 'REFUSED'
                         }
                     })
 
@@ -193,22 +206,102 @@ export class InviteService {
 
         return this.prismaService.invite.findMany({
             where: {
-                active: true,
-                status: 'PENDING',
                 AND: [accessibleBy(ability, 'read').ofType('Invite')],
             },
         })
     }
 
-    //   findOne(id: number) {
-    //     return `This action returns a #${id} invite`;
-    //   }
+    async reject(id: number, user: User) {
+        const ability = this.abilityService.ability
 
-    //   update(id: number, updateInviteDto: UpdateInviteDto) {
-    //     return `This action updates a #${id} invite`;
-    //   }
+        if (!ability.can('read', 'Invite')) {
+            throw new ForbiddenException(
+                'Anauthorized'
+            )
+        }
 
-    //   remove(id: number) {
-    //     return `This action removes a #${id} invite`;
-    //   }
+        try {
+            const invite = await this.prismaService.invite.findUnique({
+                where: {
+                    id
+                }
+            })
+
+            if (!invite || invite.status !== 'PENDING') {
+                throw new NotFoundException('Invite not found')
+            }
+
+            //user recusando um convite 
+            if (invite.inviter) {
+                if (invite.guest !== user.id) {
+                    throw new NotFoundException('Invite not found')
+                }
+                // admin recusando um solicitação
+            } else if (invite.familyId !== user.familyId || user.role !== 'ADMIN') {
+                throw new NotFoundException('Invite not found')
+            }
+
+            await this.prismaService.invite.update({
+                where: {
+                    id,
+                    AND: [accessibleBy(ability, 'read').ofType('Invite')],
+                },
+                data: {
+                    active: false,
+                    status: 'REFUSED'
+                }
+            })
+
+            return {
+                message: 'Invitation successfully declined.'
+            }
+        } catch (error) {
+            throw error
+        }
+
+    }
+
+    async cancel(id: number, user: User) {
+        const ability = this.abilityService.ability
+
+        if (!ability.can('read', 'Invite')) {
+            throw new ForbiddenException(
+                'Anauthorized'
+            )
+        }
+
+        try {
+            const invite = await this.prismaService.invite.findUnique({
+                where: {
+                    id
+                }
+            })
+
+            if (!invite || invite.status !== 'PENDING') {
+                throw new NotFoundException('Invite not found')
+            }
+
+            if (!(invite.guest === user.id || invite.inviter === user.id)) {
+                throw new NotFoundException('Invite not found')
+            }
+
+            await this.prismaService.invite.update({
+                where: {
+                    id,
+                    AND: [accessibleBy(ability, 'read').ofType('Invite')],
+                },
+                data: {
+                    active: false,
+                    status: 'CANCELLED'
+                }
+            })
+
+            return {
+                message: 'Invitation successfully cancelled.'
+            }
+        } catch (error) {
+            throw error
+        }
+
+    }
 }
