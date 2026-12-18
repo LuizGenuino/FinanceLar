@@ -14,7 +14,9 @@ import { Link, useNavigate } from "react-router";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { useLoginMutation } from "@/store/user";
+import { logout, useLoginMutation } from "@/store/user";
+import { useAppDispatch } from "@/hooks/useRedux";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   email: z.email("Deve ser um E-mail valido").max(60),
@@ -41,6 +43,7 @@ const Login = () => {
     },
   });
 
+  const dispatch = useAppDispatch()
   const [login] = useLoginMutation();
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
@@ -52,6 +55,10 @@ const Login = () => {
       navigate("/home");
     }
   };
+
+  useEffect(() => {
+    dispatch(logout())
+  }, [dispatch])
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

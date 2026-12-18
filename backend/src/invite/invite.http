@@ -24,7 +24,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email": "user@example.com",
+    "email": "users2@example.com",
      "password": "password123"
 }
 
@@ -56,13 +56,13 @@ GET http://localhost:3000/invite
 Authorization: Bearer {{jwt}}
 
 ###
-POST http://localhost:3000/invite/reject/1
+POST http://localhost:3000/invite/reject/9
 Authorization: Bearer {{jwt}}
 
 ###
-POST http://localhost:3000/invite/cancel/1
+POST http://localhost:3000/invite/cancel/10
 Authorization: Bearer {{jwt}}
 
 ###
-POST http://localhost:3000/invite/accept/2
+POST http://localhost:3000/invite/accept/12
 Authorization: Bearer {{jwt}}
