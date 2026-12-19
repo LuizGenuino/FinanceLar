@@ -1,5 +1,5 @@
 import { ConflictException, ForbiddenException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
-import { CreateFamilyDto } from './dto/create-family.dto.js';
+import { CreateFamilyDto, FilterFamilyDto } from './dto/create-family.dto.js';
 import { UpdateFamilyDto } from './dto/update-family.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CaslAbilityService } from '../casl/casl-ability/casl-ability.service.js';
@@ -106,7 +106,7 @@ export class FamilyService {
         }
     }
 
-    findAll() {
+    findAll(query?: FilterFamilyDto) {
         const ability = this.abilityService.ability
 
 
@@ -115,6 +115,15 @@ export class FamilyService {
                 'Anauthorized'
             )
         }
+
+        const now = new Date();
+        const startDate =
+            query?.start ?? new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+
+        const endDate =
+            query?.end ?? new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
+
+        console.log('\n\n\n', startDate, '\n', endDate)
 
         return this.prismaService.family.findMany({
             where: {
@@ -131,12 +140,19 @@ export class FamilyService {
                 budget: true,
                 fixedExpenses: true,
                 fixedIncomes: true,
-                transactions: true,
+                transactions: {
+                    where: {
+                        created_at: {
+                            gte: startDate,
+                            lte: endDate
+                        }
+                    }
+                },
             }
         })
     }
 
-    async findOne(id: number) {
+    async findOne(id: number, query?: FilterFamilyDto) {
         const ability = this.abilityService.ability
 
         if (!ability.can('read', 'Family')) {
@@ -145,10 +161,21 @@ export class FamilyService {
             )
         }
 
+        const now = new Date();
+        const startDate =
+            query?.start ?? new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+
+        const endDate =
+            query?.end ?? new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
+
+        console.log('\n\n\n', startDate, '\n', endDate)
+
         const group = await this.prismaService.family.findUnique({
             where: {
                 id: id,
-                AND: [accessibleBy(ability, 'read').ofType('Family')]
+                AND: [
+                    accessibleBy(ability, 'read').ofType('Family')
+                ]
             },
             include: {
                 users: {
@@ -161,7 +188,14 @@ export class FamilyService {
                 budget: true,
                 fixedExpenses: true,
                 fixedIncomes: true,
-                transactions: true,
+                transactions: {
+                    where: {
+                        created_at: {
+                            gte: startDate,
+                            lte: endDate
+                        }
+                    }
+                },
             }
         })
 
