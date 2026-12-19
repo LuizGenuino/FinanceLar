@@ -52,7 +52,7 @@ Content-Type: application/json
 
 
 ###
-GET http://localhost:3000/invite
+GET http://localhost:3000/invite?status=CANCELLED,ACCEPTED
 Authorization: Bearer {{jwt}}
 
 ###

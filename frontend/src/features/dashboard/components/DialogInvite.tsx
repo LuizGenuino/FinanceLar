@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePostInviteByEmailMutation } from "@/store/invite";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import z from "zod";
 
@@ -28,11 +29,13 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export function DialogInvite({ type }: DialogInviteProps) {
+  const [modal, setModal] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setError,
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,25 +46,31 @@ export function DialogInvite({ type }: DialogInviteProps) {
   const [invite] = usePostInviteByEmailMutation();
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
-    const response = await invite({
-      email: data.email,
-    }).unwrap();
+    try {
+      const response = await invite({
+        email: data.email,
+      }).unwrap();
 
-    console.log(response);
-    reset();
+      if (response && response.message) {
+        reset();
+        setModal((state) => !state);
+      }
+    } catch (error: any) {// eslint-disable-line
+      setError("email", { message: error.data.message });
+    }
   };
 
   return (
-    <Dialog>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <DialogTrigger
-          render={
-            <Button variant="outline">
-              {type === "Email" ? "Convidar" : "Solicitar participação"}
-            </Button>
-          }
-        />
-        <DialogContent className="sm:max-w-sm">
+    <Dialog open={modal}>
+      <DialogTrigger
+        render={
+          <Button variant="outline" onClick={() => setModal((state) => !state)}>
+            {type === "Email" ? "Convidar" : "Solicitar participação"}
+          </Button>
+        }
+      />
+      <DialogContent className="sm:max-w-sm">
+        <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
             <DialogTitle>Enviar Convite</DialogTitle>
             <DialogDescription>
@@ -89,8 +98,8 @@ export function DialogInvite({ type }: DialogInviteProps) {
             <DialogClose render={<Button variant="outline">Cancelar</Button>} />
             <Button type="submit">Enviar Convite</Button>
           </DialogFooter>
-        </DialogContent>
-      </form>
+        </form>
+      </DialogContent>
     </Dialog>
   );
 }

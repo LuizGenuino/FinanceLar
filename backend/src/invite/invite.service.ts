@@ -1,8 +1,8 @@
 import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { InviteByCodeDto, InviteByEmailDto } from './dto/create-invite.dto.js';
+import { FilterInviteDto, InviteByCodeDto, InviteByEmailDto } from './dto/create-invite.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CaslAbilityService } from '../casl/casl-ability/casl-ability.service.js';
-import { User } from '../generated/prisma/client.js';
+import { StatusInviteType, User } from '../generated/prisma/client.js';
 import { accessibleBy } from '@casl/prisma';
 
 
@@ -23,7 +23,7 @@ export class InviteService {
         if (inviteByCode.guest.familyId) {
             throw new ConflictException('User has a family')
         }
-        
+
         try {
             return await this.prismaService.$transaction(
                 async (tx) => {
@@ -206,7 +206,8 @@ export class InviteService {
         }
     }
 
-    findAll() {
+    findAll(query?: StatusInviteType[]) {
+
         const ability = this.abilityService.ability
 
         if (!ability.can('read', 'Invite')) {
@@ -215,10 +216,36 @@ export class InviteService {
             )
         }
 
+        console.log("\n\n\n",query)
+
         return this.prismaService.invite.findMany({
             where: {
+                ...(query  && {
+                    status: {
+                        in: query,
+                    },
+                }),
                 AND: [accessibleBy(ability, 'read').ofType('Invite')],
             },
+            omit: {
+                guest: true,
+                inviter: true,
+                familyId: true
+            },
+            include: {
+                guestUser: {
+                    select: {
+                        name: true,
+                        email: true
+                    }
+                },
+                inviterUser: {
+                    select: {
+                        name: true,
+                        email: true
+                    }
+                },
+            }
         })
     }
 

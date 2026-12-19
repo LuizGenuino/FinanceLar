@@ -5,7 +5,9 @@ export type Role =
     "INVITED" |
     "USER";
 
-export type TransactionType = 'EXPENSE' |  'INCOME'
+export type TransactionType = 'EXPENSE' | 'INCOME'
+
+export type StatusInviteType = 'PENDING' | 'ACCEPTED' | 'REFUSED' | 'CANCELLED'
 
 export type AuthResponse = {
     access_token: string,
@@ -69,6 +71,22 @@ export type FamilyTransactionResponse = {
 
 export type RegisterTransactionForm = {
     description: string,
-    amount: number, 
+    amount: number,
     type: string
+}
+
+export type InviteResponse = {
+    id: number | null
+    status: StatusInviteType | null
+    active: boolean
+    guestUser: {
+        name: string
+        email: string
+    }
+     inviterUser: {
+        name: string
+        email: string
+    }
+    created_at: string
+    updated_at: string
 }

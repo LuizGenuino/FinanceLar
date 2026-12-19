@@ -19,7 +19,10 @@ async function bootstrap() {
     const documentFactory = () => SwaggerModule.createDocument(app, config);
     SwaggerModule.setup('api', app, documentFactory);
 
-    app.useGlobalPipes(new ValidationPipe());
+    app.useGlobalPipes(new ValidationPipe({
+        transform: true, // <-- Obrigatório para o @Transform rodar
+        whitelist: true,
+    }));
 
     app.useGlobalFilters(
         new PrismaExceptionFilter()

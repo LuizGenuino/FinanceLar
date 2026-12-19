@@ -11,7 +11,7 @@ export const inviteApi = baseApi.injectEndpoints({
             }),
             providesTags: ["invite"]
         }),
-        postInviteByEmail: builder.mutation<null, { email: string }>({
+        postInviteByEmail: builder.mutation<{ message: string }, { email: string }>({
             query: (payload) => ({
                 url: 'invite/email',
                 method: 'POST',
@@ -19,7 +19,7 @@ export const inviteApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['invite']
         }),
-        postInviteByCode: builder.mutation<null, { code: string }>({
+        postInviteByCode: builder.mutation<{ message: string }, { code: string }>({
             query: (payload) => ({
                 url: 'invite/code',
                 method: 'POST',
@@ -27,7 +27,7 @@ export const inviteApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['invite']
         }),
-        postAcceptInvite: builder.mutation<null, { id: number }>({
+        postAcceptInvite: builder.mutation<{ message: string }, { id: number }>({
             query: (payload) => ({
                 url: 'invite/accept/' + payload?.id,
                 method: 'POST',
@@ -35,7 +35,7 @@ export const inviteApi = baseApi.injectEndpoints({
             invalidatesTags: ['invite']
         }),
 
-        postRejectInvite: builder.mutation<null, { id: number }>({
+        postRejectInvite: builder.mutation<{ message: string }, { id: number }>({
             query: (payload) => ({
                 url: 'invite/reject/' + payload?.id,
                 method: 'POST',
@@ -43,7 +43,7 @@ export const inviteApi = baseApi.injectEndpoints({
             invalidatesTags: ['invite']
         }),
 
-        postCancelInvite: builder.mutation<null, { id: number }>({
+        postCancelInvite: builder.mutation<{ message: string }, { id: number }>({
             query: (payload) => ({
                 url: 'invite/cancel/' + payload?.id,
                 method: 'POST',

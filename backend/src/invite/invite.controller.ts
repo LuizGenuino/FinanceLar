@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req } from '@nestjs/common';
-import { InviteByCodeDto, InviteByEmailDto } from './dto/create-invite.dto.js';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req, Query } from '@nestjs/common';
+import { FilterInviteDto, InviteByCodeDto, InviteByEmailDto } from './dto/create-invite.dto.js';
 import { AuthGuard } from '../auth/auth.guard.js';
 import type { Request } from 'express';
 import { InviteService } from './invite.service.js';
+import { StatusInviteType } from '../generated/prisma/enums.js';
 
 @UseGuards(AuthGuard)
 @Controller('invite')
@@ -35,7 +36,7 @@ export class InviteController {
     }
 
     @Get()
-    findAll() {
-        return this.inviteService.findAll();
+    findAll(@Query() {status}: FilterInviteDto) {
+        return this.inviteService.findAll(status);
     }
 }
