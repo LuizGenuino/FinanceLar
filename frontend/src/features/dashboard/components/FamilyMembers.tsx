@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { FamilyUserResponse } from "@/lib/types";
 
 import { IconUsers } from "@tabler/icons-react";
+import { DialogInvite } from "./DialogInvite";
 
 type FamilyMembersProps = {
   users: FamilyUserResponse[];
@@ -95,9 +96,7 @@ const FamilyMembers = ({
           </span>
 
           {canEdit && update && (
-            <Button variant="outline" size="sm">
-              Convidar
-            </Button>
+            <DialogInvite type="Email" />
           )}
         </div>
       </CardContent>

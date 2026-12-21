@@ -1,0 +1,68 @@
+###
+# @name jwt_login
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "users@example.com",
+    "password": "password123"
+}
+
+###
+# @name jwt_login
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "cad@email.com",
+    "password": "123456"
+}
+
+###
+# @name jwt_login
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "users2@example.com",
+     "password": "password123"
+}
+
+
+###
+@jwt = {{jwt_login.response.body.access_token}}
+
+###
+POST http://localhost:3000/invite/code
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "inviteCode": "abc12345"
+}
+
+###
+POST http://localhost:3000/invite/email
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{
+    "email": "users2@example.com"
+}
+
+
+###
+GET http://localhost:3000/invite?status=CANCELLED,ACCEPTED
+Authorization: Bearer {{jwt}}
+
+###
+POST http://localhost:3000/invite/reject/9
+Authorization: Bearer {{jwt}}
+
+###
+POST http://localhost:3000/invite/cancel/10
+Authorization: Bearer {{jwt}}
+
+###
+POST http://localhost:3000/invite/accept/12
+Authorization: Bearer {{jwt}}

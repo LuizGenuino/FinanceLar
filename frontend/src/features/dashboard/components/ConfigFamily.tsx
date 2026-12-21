@@ -4,10 +4,17 @@ import { useGetFamilyByIdQuery, usePatchFamilyMutation } from "@/store/family";
 import { usePatchBudgetMutation, usePostBudgetMutation } from "@/store/budget";
 import { toast } from "sonner";
 import FamilyMembers from "./FamilyMembers";
+import InviteCardItems from "./InviteCardItem";
+import {
+  usePostAcceptInviteMutation,
+  usePostCancelInviteMutation,
+  usePostRejectInviteMutation,
+} from "@/store/invite";
 
 const ConfigFamily = () => {
   const family = useAppSelector((state) => state.family);
   const { user } = useAppSelector((state) => state.user);
+  const { invites } = useAppSelector((state) => state.invite);
 
   const { refetch: refetchFamily } = useGetFamilyByIdQuery(
     { id: family.id },
@@ -17,6 +24,10 @@ const ConfigFamily = () => {
   const [updateFamily] = usePatchFamilyMutation();
   const [updateBudget] = usePatchBudgetMutation();
   const [createBudget] = usePostBudgetMutation();
+
+  const [acceptInvite] = usePostAcceptInviteMutation();
+  const [rejectInvite] = usePostRejectInviteMutation();
+  const [cancelInvite] = usePostCancelInviteMutation();
 
   const editMyFamily = async (data: FormValue) => {
     const familyId = family.id;
@@ -104,17 +115,37 @@ const ConfigFamily = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <FormFamily
-        actionFamily={editMyFamily}
-        canEdit={user.role === "ADMIN"}
-        update={form}
-      />
-      <FamilyMembers
-        users={family.users}
-        canEdit={user.role === "ADMIN"}
-        update={user.role === "ADMIN"}
-      />
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-4 col-span-2">
+        <FormFamily
+          actionFamily={editMyFamily}
+          canEdit={user.role === "ADMIN"}
+          update={form}
+        />
+        <FamilyMembers
+          users={family.users}
+          canEdit={user.role === "ADMIN"}
+          update={user.role === "ADMIN"}
+        />
+      </div>
+      <div>
+        <h1 className="text-center font-extrabold text-xl">
+          Convites e Selicitações
+        </h1>
+        <InviteCardItems
+          user={user}
+          invites={invites}
+          onAccept={async (id) => {
+            await acceptInvite({ id }).unwrap();
+          }}
+          onReject={async (id) => {
+            await rejectInvite({ id }).unwrap();
+          }}
+          onCancel={async (id) => {
+            await cancelInvite({ id }).unwrap();
+          }}
+        />
+      </div>
     </div>
   );
 };

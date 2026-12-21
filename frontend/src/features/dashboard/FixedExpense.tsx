@@ -8,12 +8,11 @@ import {
   usePatchFixedExpenseMutation,
   usePostFixedExpenseMutation,
 } from "@/store/fixedExpense";
+import NoFamily from "./components/NoFamily";
 
 const FixedExpense = () => {
-  const { user, family } = useAppSelector((state) => ({
-    user: state.user.user,
-    family: state.family,
-  }));
+  const { user } = useAppSelector((state) => state.user);
+  const family = useAppSelector((state) => state.family);
 
   const { refetch: refetchFamily } = useGetFamilyByIdQuery(
     { id: family.id },
@@ -48,6 +47,11 @@ const FixedExpense = () => {
 
     refetchFamily();
   };
+
+
+  if(!user.familyId){
+    return <NoFamily />
+  }
 
   return (
     <div className="mx-auto w-full space-y-6 p-4">

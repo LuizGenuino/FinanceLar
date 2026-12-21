@@ -9,6 +9,7 @@ function getLocalStorageByKey(): AuthResponse {
     const access_token = window.localStorage.getItem('FianceLar@access_token')
 
     if (!data || !access_token) {
+        redirect('/login')
         return {
             access_token: '',
             user: {

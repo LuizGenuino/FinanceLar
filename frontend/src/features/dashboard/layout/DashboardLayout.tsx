@@ -35,10 +35,8 @@ const DashboardLayout = () => {
 
   const dispatch = useAppDispatch();
 
-  const { user, family } = useAppSelector((state) => ({
-    user: state.user.user,
-    family: state.family,
-  }));
+  const { user } = useAppSelector((state) => state.user);
+  const family = useAppSelector((state) => state.family);
 
   useGetFamilyByIdQuery(
     { id: user.familyId },
@@ -56,10 +54,12 @@ const DashboardLayout = () => {
               orientation="vertical"
               className="mr-2 data-[orientation=vertical]:h-4"
             />
-            <p className=" mr-auto capitalize text-2xl font-bold p-2">{page} Page</p>
+            <p className=" mr-auto capitalize text-2xl font-bold p-2">
+              {page} Page
+            </p>
             <DropdownMenu>
               <DropdownMenuTrigger
-              className={'w-fit'}
+                className={"w-fit"}
                 render={
                   <SidebarMenuButton size="lg">
                     <div className="grid  text-left text-sm leading-tight">

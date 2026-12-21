@@ -1,6 +1,6 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req, HttpCode, Query } from '@nestjs/common';
 import { FamilyService } from './family.service.js';
-import { CreateFamilyDto } from './dto/create-family.dto.js';
+import { CreateFamilyDto, FilterFamilyDto } from './dto/create-family.dto.js';
 import { UpdateFamilyDto } from './dto/update-family.dto.js';
 import { AuthGuard } from '../auth/auth.guard.js';
 import type { Request } from 'express';
@@ -21,8 +21,8 @@ export class FamilyController {
     }
 
     @Get(':id')
-    findOne(@Param('id') id: string) {
-        return this.familyService.findOne(+id);
+    findOne(@Param('id') id: string, @Query() query?: FilterFamilyDto) {
+        return this.familyService.findOne(+id, query);
     }
 
     @Patch(':id')
