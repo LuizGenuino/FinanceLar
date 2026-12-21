@@ -196,7 +196,8 @@ export class InviteService {
                     })
 
                     return {
-                        message: 'Invitation successfully accepted.'
+                        message: 'Invitation successfully accepted.',
+                        familyId: invite.familyId
                     }
 
                 }
@@ -216,11 +217,11 @@ export class InviteService {
             )
         }
 
-        console.log("\n\n\n",query)
+        console.log("\n\n\n", query)
 
         return this.prismaService.invite.findMany({
             where: {
-                ...(query  && {
+                ...(query && {
                     status: {
                         in: query,
                     },

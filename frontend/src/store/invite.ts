@@ -55,7 +55,7 @@ export const inviteApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['invite']
         }),
-        postAcceptInvite: builder.mutation<{ message: string }, { id: number }>({
+        postAcceptInvite: builder.mutation<{ message: string, familyId: string }, { id: number }>({
             query: (payload) => ({
                 url: 'invite/accept/' + payload?.id,
                 method: 'POST',

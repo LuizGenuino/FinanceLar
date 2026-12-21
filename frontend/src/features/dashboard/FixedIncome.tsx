@@ -8,6 +8,7 @@ import {
   usePatchFixedIncomeMutation,
   usePostFixedIncomeMutation,
 } from "@/store/fixedIncome";
+import NoFamily from "./components/NoFamily";
 
 const FixedIncome = () => {
   const { user } = useAppSelector((state) => state.user);
@@ -46,6 +47,11 @@ const FixedIncome = () => {
 
     refetchFamily();
   };
+
+  if(!user.familyId){
+      return <NoFamily />
+    }
+  
 
   return (
     <div className="mx-auto w-full space-y-6 p-4">

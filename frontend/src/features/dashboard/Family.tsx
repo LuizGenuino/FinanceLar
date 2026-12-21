@@ -39,6 +39,7 @@ const Family = () => {
       variableLimit: data.variableLimit,
     }).unwrap();
 
+    if(!response.familyId) return
     await dispatch(
       updatedUserLocal({ key: "familyId", value: response.familyId }),
     );

@@ -46,7 +46,10 @@ const InviteCardItems = ({
   onReject,
   onCancel,
 }: InviteCardItemsProps) => {
-  const { isLoading, isFetching } = useGetInviteQuery({status: ['PENDING']}, {});
+  const { isLoading, isFetching } = useGetInviteQuery(
+    { status: ["PENDING"] },
+    {},
+  );
 
   const [processingId, setProcessingId] = useState<number | null>(null);
 
@@ -105,10 +108,12 @@ const InviteCardItems = ({
     <div className="space-y-3 p-2">
       {invites.map((invite) => {
         const isReceived =
-          invite.guestUser.email.toLowerCase() === currentEmail &&
-          invite.inviterUser?.email;
+          (invite.guestUser.email.toLowerCase() === currentEmail &&
+          invite.inviterUser?.email) ||( user.role === 'ADMIN' && !invite.inviterUser?.email)
 
-        const isSentRequest = !invite.inviterUser?.email;
+        const isSentRequest =
+          !invite.inviterUser?.email &&
+          invite.guestUser.email.toLowerCase() === currentEmail;
         const isSentInvite =
           invite.inviterUser?.email.toLowerCase() === currentEmail;
 
@@ -122,16 +127,16 @@ const InviteCardItems = ({
         const otherUser = isReceived ? invite.inviterUser : invite.guestUser;
 
         const title = () => {
-            if(isReceived){
-                return "Convite recebido"
-            } 
-            if (isSentRequest){
-                return "Solicitação Enviada"
-            }
-            if(isSentInvite){
-               return "Convite enviado"
-            }
-        } ;
+          if (isReceived) {
+            return "Convite recebido";
+          }
+          if (isSentRequest) {
+            return "Solicitação Enviada";
+          }
+          if (isSentInvite) {
+            return "Convite enviado";
+          }
+        };
 
         const content = () => {
           if (isSentRequest) {
@@ -139,7 +144,7 @@ const InviteCardItems = ({
           } else if (isSentInvite) {
             return `Você convidou ${otherUser?.name ?? "Usuário"} para a sua familia`;
           } else {
-            return `Convite para ${invite.guestUser.name}`;
+            return `Solicitação de ${invite.guestUser.name}`;
           }
         };
 
