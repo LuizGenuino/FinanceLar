@@ -51,9 +51,9 @@ const ResumeFamilyHome = () => {
 
   const family = useAppSelector((state) => state.family);
 
-  const transactions = family.transactions ?? [];
-  const fixedExpenses = family.fixedExpenses ?? [];
-  const fixedIncomes = family.fixedIncomes ?? [];
+  const transactions = useMemo(() => family.transactions ?? [], [family.transactions]);
+  const fixedExpenses = useMemo(() => family.fixedExpenses ?? [], [family.fixedExpenses]);
+  const fixedIncomes = useMemo(() => family.fixedIncomes ?? [], [family.fixedIncomes]);
 
   // Reset copy feedback
   useEffect(() => {
