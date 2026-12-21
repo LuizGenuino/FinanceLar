@@ -227,6 +227,9 @@ export class InviteService {
                 }),
                 AND: [accessibleBy(ability, 'read').ofType('Invite')],
             },
+            orderBy: {
+                created_at: 'desc'
+            },
             omit: {
                 guest: true,
                 inviter: true,
@@ -245,6 +248,12 @@ export class InviteService {
                         email: true
                     }
                 },
+                family: {
+                    select: {
+                        name: true,
+                        inviteCode: true
+                    }
+                }
             }
         })
     }

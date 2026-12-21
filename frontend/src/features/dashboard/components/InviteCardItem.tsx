@@ -16,6 +16,7 @@ import { toast } from "sonner";
 
 import { useGetInviteQuery } from "@/store/invite";
 import type { AuthUserResponse, InviteResponse } from "@/lib/types";
+import { dateFormat } from "@/helpers";
 
 type InviteCardItemsProps = {
   user: AuthUserResponse;
@@ -26,17 +27,6 @@ type InviteCardItemsProps = {
 };
 
 type InviteAction = "accept" | "reject" | "cancel";
-
-const formatDate = (date: string) => {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) return "Data indisponível";
-
-  return new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-  }).format(parsedDate);
-};
 
 const getStatusLabel = (status: string) => {
   const labels: Record<string, string> = {
@@ -56,7 +46,7 @@ const InviteCardItems = ({
   onReject,
   onCancel,
 }: InviteCardItemsProps) => {
-  const { isLoading, isFetching } = useGetInviteQuery(null, {});
+  const { isLoading, isFetching } = useGetInviteQuery({status: ['PENDING']}, {});
 
   const [processingId, setProcessingId] = useState<number | null>(null);
 
@@ -115,9 +105,14 @@ const InviteCardItems = ({
     <div className="space-y-3 p-2">
       {invites.map((invite) => {
         const isReceived =
-          invite.guestUser.email.toLowerCase() === currentEmail;
+          invite.guestUser.email.toLowerCase() === currentEmail &&
+          invite.inviterUser?.email;
 
-        const isSent = invite.inviterUser?.email.toLowerCase() === currentEmail;
+        const isSentRequest = !invite.inviterUser?.email;
+        const isSentInvite =
+          invite.inviterUser?.email.toLowerCase() === currentEmail;
+
+        const isSent = isSentRequest || isSentInvite;
 
         const isPending =
           invite.active && String(invite.status).toUpperCase() === "PENDING";
@@ -126,7 +121,27 @@ const InviteCardItems = ({
 
         const otherUser = isReceived ? invite.inviterUser : invite.guestUser;
 
-        const title = isReceived ? "Convite recebido" : "Convite enviado";
+        const title = () => {
+            if(isReceived){
+                return "Convite recebido"
+            } 
+            if (isSentRequest){
+                return "Solicitação Enviada"
+            }
+            if(isSentInvite){
+               return "Convite enviado"
+            }
+        } ;
+
+        const content = () => {
+          if (isSentRequest) {
+            return `Você enviou uma solicitação para: ${invite.family.name}`;
+          } else if (isSentInvite) {
+            return `Você convidou ${otherUser?.name ?? "Usuário"} para a sua familia`;
+          } else {
+            return `Convite para ${invite.guestUser.name}`;
+          }
+        };
 
         return (
           <Card key={invite.id}>
@@ -138,18 +153,12 @@ const InviteCardItems = ({
                   </div>
 
                   <div className="min-w-0 space-y-1">
-                    <p className="font-semibold">{title}</p>
+                    <p className="font-semibold">{title()}</p>
 
-                    <p className="truncate text-sm">
-                      {isReceived
-                        ? `${otherUser?.name ?? "Usuário"} convidou você`
-                        : isSent
-                          ? `Você convidou ${otherUser?.name ?? "Usuário"}`
-                          : `Convite para ${invite.guestUser.name}`}
-                    </p>
+                    <p className="truncate text-sm">{content()}</p>
 
                     <p className="truncate text-xs text-muted-foreground">
-                      {otherUser?.email ?? invite.guestUser.email}
+                      {invite.family.name} - {invite.family.inviteCode}
                     </p>
                   </div>
                 </div>
@@ -164,7 +173,7 @@ const InviteCardItems = ({
 
               <div className="flex items-center gap-1 text-xs text-muted-foreground">
                 <IconClock className="size-3.5" />
-                {formatDate(invite.created_at)}
+                {dateFormat(invite.created_at)}
               </div>
 
               {isPending && (isReceived || isSent) && (

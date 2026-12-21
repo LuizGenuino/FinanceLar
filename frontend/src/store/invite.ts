@@ -1,5 +1,5 @@
 import { baseApi } from "./api";
-import type { InviteResponse } from '../lib/types'
+import type { StatusInviteType,  InviteResponse } from '../lib/types'
 import { createSlice } from "@reduxjs/toolkit";
 
 
@@ -32,9 +32,9 @@ export default slice.reducer
 
 export const inviteApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getInvite: builder.query<InviteResponse[], null>({
-            query: () => ({
-                url: 'invite',
+        getInvite: builder.query<InviteResponse[], { status: StatusInviteType[] } | null>({
+            query: (payload) => ({
+                url: `invite${payload && payload.status ? '?status=' + payload.status : ''}`,
                 method: 'GET',
             }),
             providesTags: ["invite"]
@@ -47,7 +47,7 @@ export const inviteApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['invite']
         }),
-        postInviteByCode: builder.mutation<{ message: string }, { code: string }>({
+        postInviteByCode: builder.mutation<{ message: string }, { inviteCode: string }>({
             query: (payload) => ({
                 url: 'invite/code',
                 method: 'POST',

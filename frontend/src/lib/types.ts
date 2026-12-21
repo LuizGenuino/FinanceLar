@@ -87,6 +87,10 @@ export type InviteResponse = {
         name: string
         email: string
     } | null
+    family: {
+        name: string,
+        inviteCode: string
+    }
     created_at: string
     updated_at: string
 }
