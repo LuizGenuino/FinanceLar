@@ -24,7 +24,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email": "users2@example.com",
+    "email": "user123@example.com",
      "password": "password123"
 }
 
