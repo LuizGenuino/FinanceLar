@@ -1,10 +1,38 @@
 import { baseApi } from "./api";
+import type { InviteResponse } from '../lib/types'
+import { createSlice } from "@reduxjs/toolkit";
+
+
+const invites: InviteResponse[] = []
+
+const slice = createSlice({
+    name: 'invite',
+    initialState: {
+        invites
+    },
+    reducers: {
+        clearInvite: (state) => {
+            state.invites = []
+
+        }
+    },
+    extraReducers(builder) {
+        builder.addMatcher(
+            inviteApi.endpoints.getInvite.matchFulfilled, (state, { payload }) => {
+                state.invites = payload
+            }
+        )
+    },
+})
+
+export const { clearInvite } = slice.actions
+export default slice.reducer
 
 
 
 export const inviteApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getInvite: builder.query({
+        getInvite: builder.query<InviteResponse[], null>({
             query: () => ({
                 url: 'invite',
                 method: 'GET',

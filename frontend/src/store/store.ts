@@ -5,8 +5,9 @@ import user from './user'
 import family from './family'
 import transaction from './transaction'
 import budget from './budget'
+import invite from './invite'
 
-const reducer = combineReducers({ api: baseApi.reducer, user, family, transaction, budget })
+const reducer = combineReducers({ api: baseApi.reducer, user, family, transaction, budget, invite })
 
 export const store = configureStore({
     reducer,

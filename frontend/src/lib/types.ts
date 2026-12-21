@@ -76,8 +76,8 @@ export type RegisterTransactionForm = {
 }
 
 export type InviteResponse = {
-    id: number | null
-    status: StatusInviteType | null
+    id: number 
+    status: StatusInviteType 
     active: boolean
     guestUser: {
         name: string
@@ -86,7 +86,7 @@ export type InviteResponse = {
      inviterUser: {
         name: string
         email: string
-    }
+    } | null
     created_at: string
     updated_at: string
 }
